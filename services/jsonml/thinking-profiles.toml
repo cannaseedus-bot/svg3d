@@ -1,0 +1,21 @@
+# CPU reference experiments only. Independent of models.toml and output GBNF.
+# These are work limits, not intelligence levels or admitted runtime programs.
+[profiles.bounded_reference]
+outer_budget = 8
+inner_budget = 64
+operation_budget = 4096
+attention_budget = 512
+model_context = 4096
+output_tokens = 256
+model_calls = 1
+timeout_seconds = 120
+
+[profiles.development_only]
+outer_budget = 8
+inner_budget = 64
+operation_budget = 4096
+attention_budget = 512
+model_context = 4096
+output_tokens = 256
+model_calls = 0
+timeout_seconds = 120
