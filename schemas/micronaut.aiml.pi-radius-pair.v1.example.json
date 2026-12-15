@@ -1,0 +1,24 @@
+{
+  "schema": "micronaut.aiml.pi-radius-pair.v1",
+  "index": 0,
+  "source_path": "ai.aiml",
+  "source_category": 0,
+  "A": {
+    "kind": "aiml_pattern_context",
+    "vector_row": 0
+  },
+  "B": {
+    "kind": "aiml_template",
+    "vector_row": 0
+  },
+  "cosine_similarity": 0.8546024560928345,
+  "angle_radians": 0.5460115075111389,
+  "radius": 0.07269877195358276,
+  "proximity_weight": 0.9273012280464172,
+  "authority": "data_only",
+  "graph_evidence": false,
+  "pattern": "WHO IS LAUREN",
+  "that": "",
+  "topic": "",
+  "template": "<template> <set name=she> Lauren </set> is a bot on Pandorabots. </template>"
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "micronaut.aiml.embeddinggemma-vectors.v1",
+  "model": "google/embeddinggemma-2",
+  "model_snapshot": "embeddinggemma-2",
+  "source": "local shared JsonML corpus export",
+  "source_sha256": "68398ce5f05881adeb96fbc9b76bfb65ce8a033e8334796b5cdea0115972b2b4",
+  "categories": 99524,
+  "dimensions": 256,
+  "dtype": "float32",
+  "normalization": "L2 normalized after Matryoshka truncation",
+  "prompt_name": "Document",
+  "row_alignment": "pattern, category, template, prior, reference score, and pair record indices are aligned",
+  "vector_files": {
+    "A_pattern_context": "pattern_vectors.f32.npy",
+    "B_template": "template_vectors.f32.npy",
+    "category_midpoint": "category_vectors.f32.npy",
+    "pair_records": "aiml_pattern_template_pairs.jsonl",
+    "relational_phase_prior": "relational_phase_prior.f32.npy",
+    "cpu_oracle": "reference_scores.f32.npy",
+    "example_query": "example-query-triangle.npy"
+  },
+  "file_integrity": {
+    "algorithm": "sha256",
+    "files": {
+      "pattern_vectors.f32.npy": "0494c4d5fd143d365478c776edc821c7954a98dc454db1184c58e9ba90b8ef35",
+      "template_vectors.f32.npy": "ccbc04b3f6ea640d9447f27eca9e4059e25e324248d3c8da2782d314901ddf65",
+      "category_vectors.f32.npy": "9d5521a0e50f6a8f060865175dea111b558e16134c2190d6f3720b1099245db5",
+      "aiml_pattern_template_pairs.jsonl": "b48d6a4db321d363dac62719eec3bf485701243715a223c518c0039857817593",
+      "relational_phase_prior.f32.npy": "5908097cc30bce09496b354ce76c6b51b94d3ce118c2eb7c436bdb1745d607e1",
+      "reference_scores.f32.npy": "3cc0b20bbcd10b608b72e3b5f96c9a5eb4a7d650beb97a5f83e727c93a772b94",
+      "example-query-triangle.npy": "7387cb0b7810b2270d9a3b384a902fe879df27c47fc4e88769512a04a6dd39e4"
+    }
+  },
+  "pair_semantics": {
+    "A": "pattern plus that/topic context",
+    "B": "ordered AIML template AST text",
+    "radius": "(1 - cosine_similarity) / 2",
+    "angle": "acos(cosine_similarity)",
+    "proximity_weight": "1 - radius",
+    "interpretation": "semantic candidate score only; not graph evidence, fact, or causal relation"
+  },
+  "authority": "data_only",
+  "semanticCommit": false
+}

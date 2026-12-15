@@ -1,0 +1,477 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-04-17T23:59:28.2027288Z",
+  "trace_count": 20,
+  "traces": [
+    {
+      "phase": "inject",
+      "step": 1,
+      "node_states": [
+        {
+          "band": 2,
+          "coherence": 1.0,
+          "energy": 1.5,
+          "node": "n5"
+        }
+      ]
+    },
+    {
+      "phase": "inject",
+      "step": 2,
+      "node_states": [
+        {
+          "band": 2,
+          "coherence": 1.0,
+          "energy": 1.47,
+          "node": "n5"
+        }
+      ]
+    },
+    {
+      "phase": "inject",
+      "step": 3,
+      "node_states": [
+        {
+          "band": 2,
+          "coherence": 1.0,
+          "energy": 1.44,
+          "node": "n5"
+        }
+      ]
+    },
+    {
+      "phase": "inject",
+      "step": 4,
+      "node_states": [
+        {
+          "band": 2,
+          "coherence": 1.0,
+          "energy": 1.41,
+          "node": "n5"
+        }
+      ]
+    },
+    {
+      "phase": "inject",
+      "step": 5,
+      "node_states": [
+        {
+          "band": 2,
+          "coherence": 1.0,
+          "energy": 1.3800000000000001,
+          "node": "n5"
+        }
+      ]
+    },
+    {
+      "phase": "propagate",
+      "step": 6,
+      "node_states": [
+        {
+          "band": 2,
+          "coherence": 0.9199999999999999,
+          "energy": 1.104,
+          "node": "n5"
+        },
+        {
+          "band": 2,
+          "coherence": 0.5499999999999999,
+          "energy": 0.27,
+          "node": "n4"
+        },
+        {
+          "band": 2,
+          "coherence": 0.5499999999999999,
+          "energy": 0.27,
+          "node": "n6"
+        },
+        {
+          "band": 2,
+          "coherence": 0.34,
+          "energy": 0.132,
+          "node": "n1"
+        }
+      ],
+      "iteration": 1
+    },
+    {
+      "phase": "propagate",
+      "step": 7,
+      "node_states": [
+        {
+          "band": 2,
+          "coherence": 0.8899999999999999,
+          "energy": 1.008,
+          "node": "n5"
+        },
+        {
+          "band": 2,
+          "coherence": 0.5,
+          "energy": 0.24,
+          "node": "n4"
+        },
+        {
+          "band": 2,
+          "coherence": 0.5,
+          "energy": 0.24,
+          "node": "n6"
+        },
+        {
+          "band": 2,
+          "coherence": 0.28,
+          "energy": 0.11399999999999999,
+          "node": "n1"
+        }
+      ],
+      "iteration": 2
+    },
+    {
+      "phase": "propagate",
+      "step": 8,
+      "node_states": [
+        {
+          "band": 2,
+          "coherence": 0.86,
+          "energy": 0.9119999999999999,
+          "node": "n5"
+        },
+        {
+          "band": 2,
+          "coherence": 0.44999999999999996,
+          "energy": 0.21,
+          "node": "n4"
+        },
+        {
+          "band": 2,
+          "coherence": 0.44999999999999996,
+          "energy": 0.21,
+          "node": "n6"
+        },
+        {
+          "band": 2,
+          "coherence": 0.22000000000000003,
+          "energy": 0.096,
+          "node": "n1"
+        }
+      ],
+      "iteration": 3
+    },
+    {
+      "phase": "propagate",
+      "step": 9,
+      "node_states": [
+        {
+          "band": 2,
+          "coherence": 0.83,
+          "energy": 0.816,
+          "node": "n5"
+        },
+        {
+          "band": 2,
+          "coherence": 0.39999999999999997,
+          "energy": 0.18,
+          "node": "n4"
+        },
+        {
+          "band": 2,
+          "coherence": 0.39999999999999997,
+          "energy": 0.18,
+          "node": "n6"
+        },
+        {
+          "band": 2,
+          "coherence": 0.16000000000000003,
+          "energy": 0.078,
+          "node": "n1"
+        }
+      ],
+      "iteration": 4
+    },
+    {
+      "phase": "propagate",
+      "step": 10,
+      "node_states": [
+        {
+          "band": 2,
+          "coherence": 0.7999999999999999,
+          "energy": 0.72,
+          "node": "n5"
+        },
+        {
+          "band": 2,
+          "coherence": 0.35,
+          "energy": 0.15,
+          "node": "n4"
+        },
+        {
+          "band": 2,
+          "coherence": 0.35,
+          "energy": 0.15,
+          "node": "n6"
+        },
+        {
+          "band": 2,
+          "coherence": 0.10000000000000003,
+          "energy": 0.06,
+          "node": "n1"
+        }
+      ],
+      "iteration": 5
+    },
+    {
+      "phase": "propagate",
+      "step": 11,
+      "node_states": [
+        {
+          "band": 2,
+          "coherence": 0.6200000000000001,
+          "energy": 0.468,
+          "node": "n5"
+        },
+        {
+          "band": 2,
+          "coherence": 0.19999999999999996,
+          "energy": 0.09999999999999998,
+          "node": "n4"
+        },
+        {
+          "band": 2,
+          "coherence": 0.19999999999999996,
+          "energy": 0.09999999999999998,
+          "node": "n6"
+        },
+        {
+          "band": 2,
+          "coherence": 0.010000000000000009,
+          "energy": 0.022400000000000003,
+          "node": "n0"
+        }
+      ],
+      "iteration": 6
+    },
+    {
+      "phase": "propagate",
+      "step": 12,
+      "node_states": [
+        {
+          "band": 2,
+          "coherence": 0.5900000000000001,
+          "energy": 0.39599999999999996,
+          "node": "n5"
+        },
+        {
+          "band": 2,
+          "coherence": 0.14999999999999997,
+          "energy": 0.07499999999999998,
+          "node": "n4"
+        },
+        {
+          "band": 2,
+          "coherence": 0.14999999999999997,
+          "energy": 0.07499999999999998,
+          "node": "n6"
+        },
+        {
+          "band": 2,
+          "coherence": -0.030000000000000027,
+          "energy": 0.012800000000000002,
+          "node": "n0"
+        }
+      ],
+      "iteration": 7
+    },
+    {
+      "phase": "propagate",
+      "step": 13,
+      "node_states": [
+        {
+          "band": 2,
+          "coherence": 0.56,
+          "energy": 0.324,
+          "node": "n5"
+        },
+        {
+          "band": 2,
+          "coherence": 0.09999999999999998,
+          "energy": 0.04999999999999999,
+          "node": "n4"
+        },
+        {
+          "band": 2,
+          "coherence": 0.09999999999999998,
+          "energy": 0.04999999999999999,
+          "node": "n6"
+        },
+        {
+          "band": 2,
+          "coherence": -0.07,
+          "energy": 0.0032000000000000028,
+          "node": "n0"
+        }
+      ],
+      "iteration": 8
+    },
+    {
+      "phase": "propagate",
+      "step": 14,
+      "node_states": [
+        {
+          "band": 2,
+          "coherence": 0.53,
+          "energy": 0.25200000000000006,
+          "node": "n5"
+        },
+        {
+          "band": 2,
+          "coherence": 0.04999999999999999,
+          "energy": 0.024999999999999994,
+          "node": "n4"
+        },
+        {
+          "band": 2,
+          "coherence": 0.04999999999999999,
+          "energy": 0.024999999999999994,
+          "node": "n6"
+        },
+        {
+          "band": 2,
+          "coherence": -0.10999999999999999,
+          "energy": -0.0064000000000000055,
+          "node": "n0"
+        }
+      ],
+      "iteration": 9
+    },
+    {
+      "phase": "propagate",
+      "step": 15,
+      "node_states": [
+        {
+          "band": 2,
+          "coherence": 0.5,
+          "energy": 0.17999999999999997,
+          "node": "n5"
+        },
+        {
+          "band": 2,
+          "coherence": 0.0,
+          "energy": 0.0,
+          "node": "n4"
+        },
+        {
+          "band": 2,
+          "coherence": 0.0,
+          "energy": 0.0,
+          "node": "n6"
+        },
+        {
+          "band": 2,
+          "coherence": -0.15000000000000002,
+          "energy": -0.015999999999999997,
+          "node": "n0"
+        }
+      ],
+      "iteration": 10
+    },
+    {
+      "phase": "collapse",
+      "step": 16,
+      "band_activation": {
+        "band_1": 0.22,
+        "band_0": 0.08,
+        "band_2": 0.7
+      },
+      "measurement": 1,
+      "final_coherence": {
+        "n5": 0.085,
+        "n0": 0.022,
+        "n1": 0.035,
+        "n2": 0.025,
+        "n4": 0.045,
+        "n6": 0.048,
+        "n3": 0.015,
+        "n7": 0.028
+      }
+    },
+    {
+      "phase": "collapse",
+      "step": 17,
+      "band_activation": {
+        "band_1": 0.22,
+        "band_0": 0.08,
+        "band_2": 0.7
+      },
+      "measurement": 2,
+      "final_coherence": {
+        "n5": 0.085,
+        "n0": 0.022,
+        "n1": 0.035,
+        "n2": 0.025,
+        "n4": 0.045,
+        "n6": 0.048,
+        "n3": 0.015,
+        "n7": 0.028
+      }
+    },
+    {
+      "phase": "collapse",
+      "step": 18,
+      "band_activation": {
+        "band_1": 0.22,
+        "band_0": 0.08,
+        "band_2": 0.7
+      },
+      "measurement": 3,
+      "final_coherence": {
+        "n5": 0.085,
+        "n0": 0.022,
+        "n1": 0.035,
+        "n2": 0.025,
+        "n4": 0.045,
+        "n6": 0.048,
+        "n3": 0.015,
+        "n7": 0.028
+      }
+    },
+    {
+      "phase": "collapse",
+      "step": 19,
+      "band_activation": {
+        "band_1": 0.22,
+        "band_0": 0.08,
+        "band_2": 0.7
+      },
+      "measurement": 4,
+      "final_coherence": {
+        "n5": 0.085,
+        "n0": 0.022,
+        "n1": 0.035,
+        "n2": 0.025,
+        "n4": 0.045,
+        "n6": 0.048,
+        "n3": 0.015,
+        "n7": 0.028
+      }
+    },
+    {
+      "phase": "collapse",
+      "step": 20,
+      "band_activation": {
+        "band_1": 0.22,
+        "band_0": 0.08,
+        "band_2": 0.7
+      },
+      "measurement": 5,
+      "final_coherence": {
+        "n5": 0.085,
+        "n0": 0.022,
+        "n1": 0.035,
+        "n2": 0.025,
+        "n4": 0.045,
+        "n6": 0.048,
+        "n3": 0.015,
+        "n7": 0.028
+      }
+    }
+  ]
+}

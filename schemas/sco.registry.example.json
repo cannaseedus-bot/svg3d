@@ -1,0 +1,105 @@
+{
+  "_comment": "SCO alias registry -- maps human-readable aliases to objects. Source assets are staged beside build output as build/<config>/sco/.",
+  "aliases": {
+    "OLLAMA_API": {
+      "type":     "api",
+      "endpoint": "http://localhost:11434"
+    },
+    "OPENAI_API": {
+      "type":     "api",
+      "endpoint": "https://api.openai.com/v1"
+    },
+    "OPENAI_COMPATIBLE": {
+      "type": "api",
+      "endpoint": "${OPENAI_BASE_URL:-https://api.openai.com/v1}",
+      "adapter": "sco/sidecars/openai_compatible.json",
+      "agent": "sco/agents/openai_agent.json"
+    },
+    "DOTNET_COMPATIBLE": {
+      "type": "agent",
+      "adapter": "sco/sidecars/dotnet_compatible.json",
+      "path": "sco/agents/dotnet_agent.json",
+      "runtime": "dotnet"
+    },
+    "CLINE_JAVA": {
+      "type": "agent",
+      "adapter": "sco/sidecars/cline_jshell.json",
+      "path": "sco/agents/cline_agent.json",
+      "runtime": "java_jshell"
+    },
+    "JAVA_MICRONAUT": {
+      "type": "agent",
+      "path": "sco/agents/java_micronaut_agent.json",
+      "source": "sco/agents/java_micronaut_agent.java",
+      "adapter": "sco/sidecars/cline_jshell.json",
+      "runtime": "java_jshell"
+    },
+    "QUANTUM_BOT_ENGINE": {
+      "type": "agent",
+      "path": "sco/agents/quantum_bot_agent.json",
+      "adapter": "sco/sidecars/quantum_bot_engine.json",
+      "runtime": "quantum_hybrid",
+      "binary": "dist/Quantum/build/quantum_hybrid.exe"
+    },
+    "DOLPHIN_CHATML": {
+      "type": "agent",
+      "path": "../micronauts/dolphin.json",
+      "program": "../programs/dolphin.api.json",
+      "runtime": "openai_compatible_chatml",
+      "models": ["phi3_micronaut", "dolphin_phi2", "gemma3"]
+    },
+    "json-runtime": {
+      "type":     "api",
+      "endpoint": "http://127.0.0.1:8787"
+    },
+    "ggl-runtime": {
+      "type":     "program",
+      "path": "../../programs/kuhul_dispatch.json",
+      "sidecar":  "sco/sidecars/ggl.json"
+    },
+    "demo_agent": {
+      "type": "program",
+      "path": "sco/agents/demo_agent.json",
+      "sha256": ""
+    },
+    "math_agent": {
+      "type": "agent",
+      "path": "sco/agents/math_agent.json",
+      "sidecars": ["sco/sidecars/ggl.json", "sco/sidecars/math_ext.json"]
+    },
+    "evolution_agent": {
+      "type": "agent",
+      "path": "sco/agents/evolution_agent.json",
+      "program": "../../programs/evolution.supernaut.json",
+      "sidecars": ["sco/sidecars/ggl.json", "sco/sidecars/brain.json"]
+    },
+    "tensor_agent": {
+      "type": "agent",
+      "path": "sco/agents/tensor_agent.json",
+      "program": "../../programs/micronauts/neural_tensor.tensor.json",
+      "sidecars": ["sco/sidecars/brain.json", "sco/sidecars/math_ext.json"]
+    },
+    "pipeline_agent": {
+      "type": "agent",
+      "path": "sco/agents/pipeline_agent.json",
+      "program": "../../programs/neural_pipeline.pipeline.json",
+      "sidecars": ["sco/sidecars/brain.json", "sco/sidecars/ggl.json"]
+    },
+    "cluster_agent": {
+      "type": "agent",
+      "path": "sco/agents/cluster_agent.json",
+      "program": "../../programs/micronauts/cluster_node.node.json",
+      "sidecars": ["sco/sidecars/brain.json", "sco/sidecars/ggl.json"],
+      "cluster_port": 8788,
+      "kuhul_port": 17474
+    },
+    "market_agent": {
+      "type": "agent",
+      "path": "sco/agents/market_agent.json",
+      "program": "../../programs/micronauts/market_agent.xcfe.json",
+      "sidecars": ["sco/sidecars/brain.json", "sco/sidecars/ggl.json"],
+      "analysis_only": true,
+      "kuhul_port": 17474
+    }
+  }
+}

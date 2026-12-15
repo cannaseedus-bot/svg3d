@@ -1,0 +1,10 @@
+{
+  "schema": "jsonml.gpu-kernel-manifest.v1",
+  "target": "D3D11 CS 5.0",
+  "kernels": [
+    { "type": "triangle_score", "shader": "../bin/triangle_score.cso", "status": "api", "inputs": { "query_triangle": [3, 256], "index": "active base plus retrieval tile lanes" } },
+    { "type": "phase_route", "source": "shaders/phase_route.hlsl", "shader": "bin/phase_route.cso", "service": "build/Release/phase_route_service.exe", "status": "api", "inputs": { "relation_scores": [3], "oracle_triangle": [3, 3] }, "orders": { "relations": ["is_a", "a_b", "as_is"], "phases": ["@Pop", "@Yax", "@Sek"] } },
+    { "type": "message_pass_msg", "source": "shaders/message_pass.hlsl", "shader": "bin/message_pass_msg.cso", "status": "artifact_only" },
+    { "type": "message_pass_node", "source": "shaders/message_pass.hlsl", "shader": "bin/message_pass_node.cso", "status": "artifact_only" }
+  ]
+}

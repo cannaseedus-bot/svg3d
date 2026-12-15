@@ -1,0 +1,52 @@
+{
+  "authority": "DATA_ONLY",
+  "candidate_pass": {
+    "pattern": {
+      "builder_endpoint": {
+        "passes": true,
+        "rows": 100876
+      }
+    },
+    "template": {
+      "builder_endpoint": {
+        "passes": true,
+        "rows": 100876
+      }
+    }
+  },
+  "identity": {
+    "batch_size": 8,
+    "builder_sha256": "e00785e6facd69f7bfa206119555881744da8120e1312511c008413c1171388c",
+    "endpoint_contract": "AIML pattern/context and AIML template prefixes; ordered AST serialization",
+    "kind": "aiml.encoder_parity.checkpoint.v2",
+    "max_seq_length_cap": 8192,
+    "model": "google/embeddinggemma-2",
+    "normalize_embeddings": true,
+    "pairs_sha256": "b48d6a4db321d363dac62719eec3bf485701243715a223c518c0039857817593",
+    "pattern_vectors_sha256": "0494c4d5fd143d365478c776edc821c7954a98dc454db1184c58e9ba90b8ef35",
+    "prompt_name": "Document",
+    "snapshot": "models/embeddinggemma-2",
+    "stages": [
+      8,
+      64,
+      256,
+      1024,
+      99524
+    ],
+    "template_vectors_sha256": "ccbc04b3f6ea640d9447f27eca9e4059e25e324248d3c8da2782d314901ddf65",
+    "threads": 4,
+    "tolerance": 1E-05,
+    "torch_dtype": "float32",
+    "truncate_dim": 256,
+    "trust_remote_code": false
+  },
+  "kind": "aiml.encoder_parity.v2",
+  "status": "PARITY_VERIFIED",
+  "verified_stages": [
+    8,
+    64,
+    256,
+    1024,
+    99524
+  ]
+}
