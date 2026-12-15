@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="2.0" xmlns:svg3d="urn:kuhul:svg3d:aiml:1.0">
+  <!--
+    svg3d.trace.aiml — FUNCTIONAL grammar for the SVG3D learning pipeline (.kuhul_V3 Phase 6):
+    ISA mapping, XVM bytecode, wave execution traces, trace export, tokenization, and the
+    optional neural-training consumer. Recovered from the historical architecture and exposed
+    as candidates per the reviewer's disposition table (ACCEPT the pipeline; VERIFY the mapping).
+
+    HISTORICAL LINEAGE LAW: the original pipeline's ISA mapper (Stage 2), trace exporter,
+    tokenizer (Stage 5) and gpt2_trainer invocation were SIMULATED stages in pipeline.ps1 —
+    PHASE6_COMPLETE.md says so in the checklist. Artifacts traced from simulated stages are
+    HISTORICAL DEMONSTRATION EVIDENCE, not verified execution. Reported training metrics
+    (13.67% loss, 782 ms, 50 steps, 124M params) are historical, unverified.
+    Status: PROPOSED, conceptual_only. Every element authority="candidate" — executes nothing.
+  -->
+
+  <category>
+    <pattern>SVG3D COMPILE ISA *</pattern>
+    <template>
+      <svg3d:isa.compile authority="candidate" lineage="historical-simulated-stage-2">
+        <svg3d:program><star/></svg3d:program>
+      </svg3d:isa.compile>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D ENCODE XVM *</pattern>
+    <template>
+      <svg3d:xvm.encode authority="candidate" bound="14 bytes per instruction">
+        <svg3d:isa><star/></svg3d:isa>
+      </svg3d:xvm.encode>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D EXECUTE TRACE</pattern>
+    <template>
+      <svg3d:trace.execute authority="candidate" observable="spatial-temporal-spectral">
+        <svg3d:xvm><star/></svg3d:xvm>
+        <svg3d>snapshots accumulate per step — the @accumulate contract over the wave field</svg3d>
+      </svg3d:trace.execute>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D EXPORT TRACE</pattern>
+    <template>
+      <svg3d:trace.export authority="candidate" format="traces.json v1.0">
+        <svg3d>trace_count, per-snapshot phase/step/node_states[{node, band, coherence, energy}]</svg3d>
+      </svg3d:trace.export>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D TOKENIZE *</pattern>
+    <template>
+      <svg3d:tokenize authority="candidate" quantization="mean magnitude to 1 of 256 buckets">
+        <svg3d:traces><star/></svg3d:traces>
+        <svg3d:audit>INFO-LOSS: continuous coherence and energy collapse into 256 buckets per
+        value — different field states map to identical token sequences (the collapse-aliasing
+        limitation, tokenized). Encoding note: historical tokens.bin is a decimal TEXT
+        sequence, not a uint32 binary — audit before reuse.</svg3d:audit>
+      </svg3d:tokenize>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D TOKEN AUDIT *</pattern>
+    <template>
+      <svg3d:token.audit authority="candidate" table="verified against demo/intermediate/tokens.bin">
+        <svg3d:ranges>50 = measurement · 60-90 = quantized coherence · 101 = header ·
+        102 = trace separator · 103 = footer · 200-207 = node identity ·
+        220-222 = frequency band · 250-255 = quantumzed energy</svg3d:ranges>
+        <svg3d:generalization>historical vocabulary covers 8 nodes x 3 bands; the native
+        engine is 162 nodes x 9 bands — a generalized tokenizer is required before reuse</svg3d:generalization>
+      </svg3d:token.audit>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D DISCOVER PATTERNS *</pattern>
+    <template>
+      <svg3d:pattern.discover authority="candidate" consumer="grammar-first">
+        <svg3d:traces><star/></svg3d:traces>
+        <svg3d>attractor signatures and wells feed the attention store as candidates —
+        the corpus can feed GRAMMAR learning directly; neural training is an OPTIONAL
+        second consumer, never the authority</svg3d>
+      </svg3d:pattern.discover>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D TRAIN MODEL *</pattern>
+    <template>
+      <svg3d:train authority="candidate" status="OPTIONAL CONSUMER — UNVERIFIED">
+        <svg3d:model><star/></svg3d:model>
+        <svg3d:law>13.67% loss improvement on 50 steps is a HISTORICAL SIMULATED result on
+        ONE token sequence; the 1 MB artifact cannot hold 124M full-precision weights; same-
+        sequence training does not establish generalization; 156 ms simulated timing is not
+        a benchmark. Admission requires real artifacts + execution receipts + Ch'en.</svg3d:law>
+      </svg3d:train>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D PIPELINE RUN *</pattern>
+    <template>
+      <svg3d:pipeline.run authority="candidate" stages="svg3d-isa-xvm-execute-export-tokenize-(train optional)">
+        <svg3d:program><star/></svg3d:program>
+        <svg3d:backend_pref>D3D11.1 — historical D3D12/CUDA suggestions do not override the current parity-gated backend direction</svg3d:backend_pref>
+      </svg3d:pipeline.run>
+    </template>
+  </category>
+
+  <category>
+    <pattern>WHAT IS THE SVG3D LEARNING PIPELINE</pattern>
+    <template>
+      Seven historical stages: SVG-3D program, ISA mapping, XVM bytecode, wave execution,
+      trace export, tokenization, and an optional neural consumer. The trace exporter and
+      tokenizer are as architecturally significant as the Wave VM itself — they turn field
+      behavior into structured observations. But the completion checklist marks several
+      stages as simulated, so the artifacts are historical demonstration evidence. This
+      grammar exposes them as candidates; KUHUL composes, routes and verifies; only the
+      gates admit.
+    </template>
+  </category>
+
+</aiml>

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "test_case": "test_wave_basic.svg3d",
+  "phase5_baseline": {
+    "coherence": 0.0555555,
+    "sh_bands": [0.000121298, 0.0120105, 0.475795, 0.0118919, 0.000178363, 2.08082e-06, 2.08076e-08, 1.87266e-10, 1.5605e-12]
+  },
+  "phase6_result": {
+    "coherence": 0.0555555,
+    "sh_bands": [0.000121298, 0.0120105, 0.475795, 0.0118919, 0.000178363, 2.08082e-06, 2.08076e-08, 1.87266e-10, 1.5605e-12]
+  },
+  "divergence_percent": 0,
+  "execution_time_ms": 0.0,
+  "bytecode_size": 42
+}

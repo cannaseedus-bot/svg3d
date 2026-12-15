@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASX Viewer - SVG-3D Execution Surface</title>
+    <script src="svg3d_parser.js"></script>
+    <script src="isa_executor.js"></script>
+    <script type="module">
+        // Import renderer and ISA bridge
+        import { createSHRenderPipeline, renderSHField, DebugOverlay } from './sh_renderer.js';
+        window.createSHRenderPipeline = createSHRenderPipeline;
+        window.renderSHField = renderSHField;
+        window.DebugOverlay = DebugOverlay;
+    </script>
+    <script src="svg3d_isa_bridge.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0e27;
+            color: #00ff88;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        #gpu-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+
+        #status {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #00ff88;
+            font-size: 12px;
+            max-width: 400px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .stat-row {
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+            min-width: 350px;
+        }
+
+        .stat-label {
+            color: #00aaff;
+            font-weight: bold;
+        }
+
+        .stat-value {
+            color: #00ff88;
+            text-align: right;
+            min-width: 80px;
+        }
+
+        .stat-bar {
+            display: inline-block;
+            width: 100px;
+            height: 8px;
+            background: #1a1a2e;
+            border: 1px solid #00ff88;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #00aaff);
+            transition: width 100ms;
+        }
+
+        #debug {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #ff8800;
+            font-size: 11px;
+            max-width: 200px;
+            color: #ff8800;
+        }
+
+        .log-entry {
+            margin: 3px 0;
+            font-size: 10px;
+        }
+
+        .log-success {
+            color: #00ff88;
+        }
+
+        .log-error {
+            color: #ff0000;
+        }
+
+        .log-info {
+            color: #00aaff;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gpu-canvas"></canvas>
+    <canvas id="debug-overlay" style="position: absolute; top: 0; left: 0; z-index: 100; pointer-events: none;"></canvas>
+    
+    <div id="status">
+        <div class="log-entry log-info">🎯 ASX VIEWER 1.0</div>
+        <div class="stat-row">
+            <span class="stat-label">WebGPU:</span>
+            <span class="stat-value" id="webgpu-status">initializing</span>
+        </div>
+        <div class="stat-row">
+            <span class="stat-label">Program:</span>
+            <span class="stat-value" id="program-status">waiting</span>
+        </div>
+        <div class="stat-row">
+            <span class="stat-label">Nodes:</span>
+            <span class="stat-value" id="node-count">0</span>
+        </div>
+        <div class="stat-row">
+            <span class="stat-label">Links:</span>
+            <span class="stat-value" id="link-count">0</span>
+        </div>
+        <div class="stat-row">
+            <span class="stat-label">Operations:</span>
+            <span class="stat-value" id="op-count">0</span>
+        </div>
+        <hr style="border: none; border-top: 1px solid #00ff88; margin: 10px 0;">
+        <div class="stat-row">
+            <span class="stat-label">FPS:</span>
+            <span class="stat-value" id="fps-value">0</span>
+        </div>
+        <div class="stat-row">
+            <span class="stat-label">Energy:</span>
+            <span class="stat-value" id="energy-value">0.00</span>
+        </div>
+        <div class="stat-row">
+            <span class="stat-label">Coherence:</span>
+            <span class="stat-value" id="coherence-value">0%</span>
+            <div class="stat-bar">
+                <div class="stat-bar-fill" id="coherence-bar" style="width: 0%"></div>
+            </div>
+        </div>
+        <hr style="border: none; border-top: 1px solid #00ff88; margin: 10px 0;">
+        <div class="log-entry" style="color: #ffaa00; font-size: 10px;" id="last-op">Last op: none</div>
+    </div>
+
+    <div id="debug">
+        <div class="log-entry log-info">DEBUG LOG</div>
+        <div id="debug-log"></div>
+    </div>
+
+    <script>
+        // Global state
+        let device = null;
+        let ctx = null;
+        let pipeline = null;
+        let lastProgram = null;
+        let dispatcher = null;
+        let frameCount = 0;
+        let lastFpsTime = performance.now();
+        const debugLog = [];
+        let debugOverlay = null;
+        let instructionStep = 0;
+
+        function log(message, type = 'info') {
+            console.log(`[${type.toUpperCase()}] ${message}`);
+            
+            debugLog.push({ msg: message, type });
+            if (debugLog.length > 10) debugLog.shift();
+            
+            const logDiv = document.getElementById('debug-log');
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${type}`;
+            entry.textContent = message;
+            logDiv.appendChild(entry);
+            if (logDiv.children.length > 8) logDiv.removeChild(logDiv.firstChild);
+        }
+
+        // Initialize WebGPU
+        async function initGPU() {
+            try {
+                if (!navigator.gpu) {
+                    log('WebGPU not supported', 'error');
+                    document.getElementById('webgpu-status').textContent = 'NOT SUPPORTED';
+                    return false;
+                }
+
+                const adapter = await navigator.gpu.requestAdapter();
+                if (!adapter) {
+                    log('No GPU adapter available', 'error');
+                    document.getElementById('webgpu-status').textContent = 'NO ADAPTER';
+                    return false;
+                }
+
+                device = await adapter.requestDevice();
+                const canvas = document.getElementById('gpu-canvas');
+                ctx = canvas.getContext('webgpu');
+
+                const format = navigator.gpu.getPreferredCanvasFormat();
+                ctx.configure({
+                    device,
+                    format
+                });
+
+                // Create render pipeline
+                if (window.createSHRenderPipeline) {
+                    pipeline = await window.createSHRenderPipeline(device, format);
+                    log('Render pipeline created', 'success');
+                }
+
+                // Initialize debug overlay
+                const overlayCanvas = document.getElementById('debug-overlay');
+                if (overlayCanvas && window.DebugOverlay) {
+                    // Set overlay canvas to match GPU canvas dimensions
+                    overlayCanvas.width = canvas.width;
+                    overlayCanvas.height = canvas.height;
+                    debugOverlay = new window.DebugOverlay(overlayCanvas);
+                    log('Debug overlay initialized', 'success');
+                }
+
+                log('WebGPU initialized', 'success');
+                document.getElementById('webgpu-status').textContent = 'READY';
+
+                // Start render loop
+                renderLoop();
+                return true;
+            } catch (e) {
+                log(`GPU init error: ${e.message}`, 'error');
+                document.getElementById('webgpu-status').textContent = 'ERROR';
+                return false;
+            }
+        }
+
+        // Update live debug stats
+        function updateStats(program) {
+            if (!program) return;
+
+            const stats = program.getStats();
+            
+            // Basic stats
+            document.getElementById('node-count').textContent = stats.nodes;
+            document.getElementById('link-count').textContent = stats.links;
+            document.getElementById('op-count').textContent = stats.ops;
+
+            // Energy calculation
+            document.getElementById('energy-value').textContent = stats.energy.toFixed(2);
+
+            // Coherence estimation (placeholder: based on link density)
+            const maxLinks = stats.nodes * (stats.nodes - 1) / 2;
+            const coherence = maxLinks > 0 ? Math.min(100, (stats.links / maxLinks) * 100) : 0;
+            document.getElementById('coherence-value').textContent = coherence.toFixed(0) + '%';
+            document.getElementById('coherence-bar').style.width = coherence + '%';
+
+            // Last operation
+            if (program.ops.length > 0) {
+                const lastOp = program.ops[program.ops.length - 1];
+                const opStr = `${lastOp.type}${lastOp.node ? `(${lastOp.node})` : ''}`;
+                document.getElementById('last-op').textContent = `Last op: ${opStr}`;
+            }
+        }
+
+        // Parse SVG-3D program using the parser library
+        function parseSVG3D(xmlString) {
+            try {
+                const program = SVG3DParser.parseSmart(xmlString);
+                const stats = program.getStats();
+                
+                log(`Parsed: ${stats.nodes} nodes, ${stats.links} links, ${stats.ops} ops`, 'success');
+                document.getElementById('program-status').textContent = `${stats.nodes} nodes`;
+                
+                // Update stats display
+                updateStats(program);
+                
+                return program;
+            } catch (e) {
+                log(`Parse error: ${e.message}`, 'error');
+                return new SVG3DProgram();
+            }
+        }
+
+        // Render frame with WebGPU
+        async function render(program) {
+            if (!device || !ctx || !pipeline) return;
+
+            try {
+                // Use GPU-based renderer if available
+                if (window.renderSHField) {
+                    await window.renderSHField(device, ctx, pipeline, program);
+                } else {
+                    // Fallback: simple clear
+                    const commandEncoder = device.createCommandEncoder();
+                    const textureView = ctx.getCurrentTexture().createView();
+                    const renderPass = commandEncoder.beginRenderPass({
+                        colorAttachments: [{
+                            view: textureView,
+                            clearValue: { r: 0.01, g: 0.01, b: 0.02, a: 1 },
+                            loadOp: 'clear',
+                            storeOp: 'store',
+                        }],
+                    });
+                    renderPass.end();
+                    device.queue.submit([commandEncoder.finish()]);
+                }
+            } catch (e) {
+                log(`Render error: ${e.message}`, 'error');
+            }
+        }
+
+        // Update FPS counter
+        function updateFPS() {
+            frameCount++;
+            const now = performance.now();
+            const elapsed = now - lastFpsTime;
+            
+            if (elapsed >= 1000) {
+                const fps = Math.round(frameCount * 1000 / elapsed);
+                document.getElementById('fps-value').textContent = fps;
+                frameCount = 0;
+                lastFpsTime = now;
+            }
+        }
+
+        // Render loop
+        async function renderLoop() {
+            if (lastProgram) {
+                render(lastProgram);
+            }
+            
+            // Render debug overlay on top
+            if (debugOverlay) {
+                debugOverlay.render();
+            }
+            
+            updateFPS();
+            requestAnimationFrame(renderLoop);
+        }
+
+        // Main entry point - called by C++ injector
+        window.loadSVG3D = async (xmlString) => {
+            log('Received SVG-3D program', 'info');
+            
+            try {
+                // Parse SVG-3D XML
+                const program = parseSVG3D(xmlString);
+                lastProgram = program;
+                
+                // Reset metrics
+                if (debugOverlay) {
+                    debugOverlay.setSHBands(new Array(9).fill(0));
+                    debugOverlay.setCoherence(0.0);
+                    debugOverlay.setNodeEnergies(0, 0, 0);
+                    instructionStep = 0;
+                    log('Metrics reset', 'info');
+                }
+                
+                // Compile to ISA
+                const compiler = new ISACompiler();
+                const instructions = compiler.compileProgram(program);
+                log(`Compiled ${instructions.length} ISA instructions`, 'success');
+                
+                // Execute ISA program
+                if (instructions.length > 0) {
+                    const executor = new ISAExecutor(program.metadata || {}, program.nodes);
+                    const results = executor.execute(instructions);
+                    
+                    // Update overlay with metrics
+                    if (debugOverlay) {
+                        window.updateCoherenceMetric(results.coherence);
+                        window.updateSHMetrics(results.sh_bands);
+                        window.updateNodeEnergyMetrics(
+                            results.node_min,
+                            results.node_mean,
+                            results.node_max
+                        );
+                        
+                        log(`Coherence: ${(results.coherence * 100).toFixed(1)}%`, 'success');
+                        log(`Operations executed: ${results.operation_count}`, 'info');
+                    }
+                }
+                
+                // Render program visualization
+                await render(program);
+                log('Program loaded and executed', 'success');
+                
+            } catch (e) {
+                log(`Load error: ${e.message}`, 'error');
+                console.error('Full error:', e);
+            }
+        };
+
+        // Global helper functions for recording ISA operations
+        window.recordISAOperation = (opcode, args) => {
+            if (debugOverlay) {
+                debugOverlay.recordInstruction(instructionStep, opcode, args);
+                instructionStep++;
+            }
+        };
+
+        // Helper to update SH band energies from Wave VM execution
+        window.updateSHMetrics = (bands) => {
+            if (debugOverlay && Array.isArray(bands) && bands.length === 9) {
+                debugOverlay.setSHBands(bands);
+            }
+        };
+
+        // Helper to update coherence metric
+        window.updateCoherenceMetric = (value) => {
+            if (debugOverlay && typeof value === 'number') {
+                debugOverlay.setCoherence(value);
+            }
+        };
+
+        // Helper to update node energy statistics
+        window.updateNodeEnergyMetrics = (min, mean, max) => {
+            if (debugOverlay) {
+                debugOverlay.setNodeEnergies(min, mean, max);
+            }
+        };
+
+        // Initialize on load
+        window.addEventListener('load', async () => {
+            log('Page loaded', 'info');
+            await initGPU();
+        });
+    </script>
+</body>
+</html>

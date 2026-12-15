@@ -1,0 +1,113 @@
+(* Kuhul Daemon model-edit conformance contract, v1.
+   Syntax is defined in kuhul-daemon.model-edit.parser.ebnf. This contract
+   composes grammar parsing with repository, semantic-runtime, and authority
+   checks supplied by the host. It never applies a proposed patch itself.
+*)
+
+Conformance       = ParseProposal,
+                    ValidateEnvelope,
+                    ResolveTarget,
+                    VerifyProductionAndSpan,
+                    ValidatePatch,
+                    BuildIsolatedOverlay,
+                    ParseAffectedSources,
+                    CompileRuleSemantics,
+                    EvaluateIntentCases,
+                    CompareEffectsAndAuthority,
+                    EmitReceipt ;
+
+ParseProposal     = Parse(Document, "kuhul-daemon.model-edit.parser.ebnf"),
+                    ExactlyOneTopLevel("@model_edit") ;
+
+ValidateEnvelope  = Version("kuhul.daemon.model_edit.v1"),
+                    Mode("proposal_only"),
+                    NonEmpty(event_id),
+                    ParentIsNullOrEarlierJournalEvent,
+                    NonEmpty(intent.cases),
+                    ValidSHA256(target.span.base_sha256),
+                    ValidSHA256(target.span.span_sha256) ;
+
+ResolveTarget     = RepositoryRelative(target.file),
+                    RejectAbsolutePath,
+                    RejectTraversalOutsideCheckout,
+                    HostResolvePathPolicy,
+                    HostCheckFileCapability ;
+
+VerifyProductionAndSpan
+                 = ResolveProduction(target.production),
+                    1 <= start_line <= end_line <= SourceLineCount(target.file),
+                    base_sha256 = SHA256(ExactFileBytes(target.file)),
+                    span_sha256 = SHA256(ExactLineSpan(target.file, start_line, end_line)),
+                    SpanBelongsToProduction(target.production, start_line, end_line) ;
+
+ValidatePatch     = "insert_before" | "insert_after" | "replace_span"
+                    => NonEmpty(patch.lines),
+                    "delete_span" => Empty(patch.lines),
+                    InsertOperationsRequireValidAnchor,
+                    ReplacementMustParseAfterOverlay ;
+
+BuildIsolatedOverlay
+                 = CopyPinnedRepositorySnapshot,
+                    ApplyPatchToDisposableOverlayOnly,
+                    PreserveUnmodifiedBytes ;
+
+ParseAffectedSources
+                 = ParseAffectedAIML,
+                    ParseAffectedXML,
+                    ParseAffectedRuleJSONL,
+                    PreserveAndCheckSourceSpans ;
+
+CompileRuleSemantics
+                 = CompileWithRuleJSONLParserAndCompiler,
+                    ResolveWithKeyGrammar,
+                    TypeCheckOperatorsAndValues,
+                    RouteCandidateDoesNotGrantAuthority ;
+
+EvaluateIntentCases
+                 = ForEach(intent.cases),
+                    DeriveIntentFrom(case.utterance,
+                                     AIML_XML_Rules,
+                                     Typed_Key_Grammar,
+                                     Semantic_Runtime),
+                    Equal(ObservedIntent, case.expected_intent),
+                    Equal(ObservedResolution, case.expected_resolution),
+                    Equal(ObservedBindings, case.expected_bindings),
+                    Require(case.required_effects),
+                    Forbid(case.forbidden_effects) ;
+
+CompareEffectsAndAuthority
+                 = NoUnrequestedEffects,
+                    ProtectedFixturesStable,
+                    XCFEClassPhaseAdmissionEvidenceValid,
+                    NoAuthorityExpansionWithoutExplicitContractChange ;
+
+EmitReceipt       = PASS | REJECT,
+                    Include(event_id,
+                            repository_base_digest,
+                            overlay_digest,
+                            grammar_runtime_model_digests,
+                            intent_case_results,
+                            effects_diff,
+                            authority_diff,
+                            line_anchored_diagnostics) ;
+
+ProposalState     = PROPOSAL_ONLY
+                  | CONFORMANT_REQUIRES_REVIEW
+                  | REJECTED ;
+
+Application       = CONFORMANT_REQUIRES_REVIEW,
+                    IndependentReview,
+                    ExplicitApplyAction,
+                    ReparseAndRerunConformance,
+                    MergeCandidate ;
+
+Forbidden         = ProposalToAutomaticApply
+                  | ProposalToAutomaticMerge
+                  | SemanticRouteToAuthority
+                  | URIStringToImplicitCapability ;
+
+HostBoundary      = URIResolution | CapabilityCheck | FileIO | GitPatchApplication
+                  | ModelInference | RuntimeDispatch ;
+URIResolution     = HostRouteRegistryAndAuthorization,
+                    Not(ModelEditGrammarProduction),
+                    Not(AuthorityGrant) ;

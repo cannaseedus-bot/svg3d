@@ -1,0 +1,54 @@
+(* Kuhul Daemon model-edit JSONL proposal grammar, v1.
+   Uses the Rule JSONL EBNF conventions: Object{...} means exactly the listed
+   unique members and member order is insignificant. This defines syntax and
+   structure; the host resolves files, checks capabilities, verifies digests,
+   applies overlays, and evaluates intent. URI routing is outside this grammar.
+*)
+
+Document         = ModelEditLine, { LineEnding, ModelEditLine }, [ LineEnding ] ;
+ModelEditLine    = ModelEditProposal ;
+
+ModelEditProposal = Object{ "@model_edit": EditEnvelope } ;
+EditEnvelope      = Object{ "version": "kuhul.daemon.model_edit.v1",
+                            "event_id": NonEmptyString,
+                            "parent_event_id": JSONString | JSONNull,
+                            "target": EditTarget,
+                            "patch": Patch,
+                            "intent": IntentContract,
+                            "mode": "proposal_only" } ;
+
+EditTarget        = Object{ "file": RepositoryRelativePath,
+                            "production": ProductionId,
+                            "span": SourceSpan } ;
+SourceSpan        = Object{ "start_line": PositiveInteger,
+                            "end_line": PositiveInteger,
+                            "base_sha256": SHA256,
+                            "span_sha256": SHA256 } ;
+
+Patch             = Object{ "operation": PatchOperation,
+                            "lines": StringArray } ;
+PatchOperation    = "insert_before" | "insert_after"
+                  | "replace_span" | "delete_span" ;
+
+IntentContract    = Object{ "description": NonEmptyString,
+                            "cases": Array[ IntentCase, { ",", IntentCase } ],
+                            "fixture_refs": StringArray } ;
+IntentCase        = Object{ "utterance": JSONString,
+                            "expected_intent": JSONString,
+                            "expected_resolution": JSONString,
+                            "expected_bindings": JSONObject,
+                            "required_effects": StringArray,
+                            "forbidden_effects": StringArray } ;
+
+RepositoryRelativePath = NonEmptyString ;
+ProductionId           = NonEmptyString ;
+NonEmptyString         = JSONString ;
+PositiveInteger        = NonZeroDigit, { Digit } ;
+SHA256                 = JSONString ;
+StringArray            = EmptyArray | Array[ JSONString, { ",", JSONString } ] ;
+EmptyArray             = "[", "]" ;
+
+(* SHA256 is encoded as a JSONString; the compiler requires the exact form
+   "sha256:" followed by 64 hexadecimal digits. JSONString, JSONValue,
+   JSONObject, Object, Array, PositiveInteger, and LineEnding use
+   the shared JSON/RFC 8259 definitions from rule-jsonl.parser.ebnf. *)

@@ -1,0 +1,131 @@
+[2026-04-17 16:56:15.192] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:56:15.203] [INFO] Phase 6C: End-to-End GPU Training Pipeline
+[2026-04-17 16:56:15.212] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:56:15.227] [INFO] Config: Steps=50, LR=3E-05, Seed=42
+[2026-04-17 16:56:15.237] [INFO] 
+[2026-04-17 16:56:15.257] [INFO] [1/8] Parsing SVG-3D...
+[2026-04-17 16:56:15.303] [ERROR] [1/8] ❌ Parsing SVG-3D FAILED: Cannot convert value "System.Object[]" to type "System.Xml.XmlDocument". Error: "An XML comment cannot contain '--', and '-' cannot be the last character. Line 15, position 15."
+[2026-04-17 16:56:15.320] [ERROR] Pipeline ABORTED at Stage 1
+[2026-04-17 16:57:11.302] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:57:11.321] [INFO] Phase 6C: End-to-End GPU Training Pipeline
+[2026-04-17 16:57:11.330] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:57:11.346] [INFO] Config: Steps=50, LR=3E-05, Seed=42
+[2026-04-17 16:57:11.359] [INFO] 
+[2026-04-17 16:57:11.379] [INFO] [1/8] Parsing SVG-3D...
+[2026-04-17 16:57:11.401] [ERROR] [1/8] ❌ Parsing SVG-3D FAILED: Cannot convert value "System.Object[]" to type "System.Xml.XmlDocument". Error: "An XML comment cannot contain '--', and '-' cannot be the last character. Line 10, position 15."
+[2026-04-17 16:57:11.420] [ERROR] Pipeline ABORTED at Stage 1
+[2026-04-17 16:57:33.773] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:57:33.790] [INFO] Phase 6C: End-to-End GPU Training Pipeline
+[2026-04-17 16:57:33.800] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:57:33.814] [INFO] Config: Steps=50, LR=3E-05, Seed=42
+[2026-04-17 16:57:33.823] [INFO] 
+[2026-04-17 16:57:33.843] [INFO] [1/8] Parsing SVG-3D...
+[2026-04-17 16:57:33.867] [INFO]   - Nodes: 8, Links: 16, Operations: 3
+[2026-04-17 16:57:33.881] [INFO]   - ISA bytecode: 3 instructions
+[2026-04-17 16:57:33.889] [INFO]   - Saved to: .\intermediate\test_demo.isa
+[2026-04-17 16:57:33.900] [SUCCESS] [1/8] ✅ Parsing SVG-3D (ms)
+[2026-04-17 16:57:33.923] [INFO] [2/8] Mapping to XVM...
+[2026-04-17 16:57:33.971] [INFO]   - ISA Instructions: 3
+[2026-04-17 16:57:33.981] [INFO]   - XVM Bytecode: 42 bytes
+[2026-04-17 16:57:33.996] [ERROR] [2/8] ❌ Mapping to XVM FAILED: Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'C:\Users\canna\.hive\models\intermediate\test_demo.xvmb'."
+[2026-04-17 16:57:34.007] [ERROR] Pipeline ABORTED at Stage 2
+[2026-04-17 16:58:05.228] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:58:05.245] [INFO] Phase 6C: End-to-End GPU Training Pipeline
+[2026-04-17 16:58:05.254] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:58:05.265] [INFO] Config: Steps=50, LR=3E-05, Seed=42
+[2026-04-17 16:58:05.274] [INFO] 
+[2026-04-17 16:58:05.296] [INFO] [1/8] Parsing SVG-3D...
+[2026-04-17 16:58:05.333] [INFO]   - Nodes: 8, Links: 16, Operations: 3
+[2026-04-17 16:58:05.346] [INFO]   - ISA bytecode: 3 instructions
+[2026-04-17 16:58:05.354] [INFO]   - Saved to: .\intermediate\test_demo.isa
+[2026-04-17 16:58:05.365] [SUCCESS] [1/8] ✅ Parsing SVG-3D (ms)
+[2026-04-17 16:58:05.388] [INFO] [2/8] Mapping to XVM...
+[2026-04-17 16:58:05.449] [INFO]   - ISA Instructions: 3
+[2026-04-17 16:58:05.460] [INFO]   - XVM Bytecode: 42 bytes
+[2026-04-17 16:58:05.477] [ERROR] [2/8] ❌ Mapping to XVM FAILED: Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'C:\Users\canna\.hive\models\intermediate\test_demo.xvmb'."
+[2026-04-17 16:58:05.489] [ERROR] Pipeline ABORTED at Stage 2
+[2026-04-17 16:59:09.003] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:59:09.020] [INFO] Phase 6C: End-to-End GPU Training Pipeline
+[2026-04-17 16:59:09.030] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:59:09.041] [INFO] Config: Steps=50, LR=3E-05, Seed=42
+[2026-04-17 16:59:09.053] [INFO] 
+[2026-04-17 16:59:09.072] [INFO] [1/8] Parsing SVG-3D...
+[2026-04-17 16:59:09.110] [INFO]   - Nodes: 8, Links: 16, Operations: 3
+[2026-04-17 16:59:09.124] [INFO]   - ISA bytecode: 3 instructions
+[2026-04-17 16:59:09.132] [INFO]   - Saved to: C:\Users\canna\.hive\models\sh-wave-lattice\demo\intermediate\test_demo.isa
+[2026-04-17 16:59:09.142] [SUCCESS] [1/8] ✅ Parsing SVG-3D (ms)
+[2026-04-17 16:59:09.167] [INFO] [2/8] Mapping to XVM...
+[2026-04-17 16:59:09.216] [INFO]   - ISA Instructions: 3
+[2026-04-17 16:59:09.226] [INFO]   - XVM Bytecode: 42 bytes
+[2026-04-17 16:59:09.240] [INFO]   - Saved to: C:\Users\canna\.hive\models\sh-wave-lattice\demo\intermediate\test_demo.xvmb
+[2026-04-17 16:59:09.249] [SUCCESS] [2/8] ✅ Mapping to XVM (ms)
+[2026-04-17 16:59:09.259] [INFO] [3/8] Executing XVM...
+[2026-04-17 16:59:09.298] [INFO]   - Generated 20 trace snapshots
+[2026-04-17 16:59:09.307] [INFO]   - Steps covered: 1-20 (inject, propagate, collapse)
+[2026-04-17 16:59:09.316] [SUCCESS] [3/8] ✅ Executing XVM (ms)
+[2026-04-17 16:59:09.327] [INFO] [4/8] Exporting traces...
+[2026-04-17 16:59:09.363] [INFO]   - Exported 20 traces
+[2026-04-17 16:59:09.373] [INFO]   - Saved to: C:\Users\canna\.hive\models\sh-wave-lattice\demo\intermediate\traces.json
+[2026-04-17 16:59:09.383] [SUCCESS] [4/8] ✅ Exporting traces (ms)
+[2026-04-17 16:59:09.394] [INFO] [5/8] Tokenizing...
+[2026-04-17 16:59:09.455] [INFO]   - Generated 202 tokens from 20 traces
+[2026-04-17 16:59:09.476] [ERROR] [5/8] ❌ Tokenizing FAILED: Cannot convert value "265" to type "System.Byte". Error: "Value was either too large or too small for an unsigned byte."
+[2026-04-17 16:59:09.508] [ERROR] Pipeline ABORTED at Stage 5
+[2026-04-17 16:59:27.845] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:59:27.861] [INFO] Phase 6C: End-to-End GPU Training Pipeline
+[2026-04-17 16:59:27.870] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:59:27.882] [INFO] Config: Steps=50, LR=3E-05, Seed=42
+[2026-04-17 16:59:27.891] [INFO] 
+[2026-04-17 16:59:27.910] [INFO] [1/8] Parsing SVG-3D...
+[2026-04-17 16:59:27.935] [INFO]   - Nodes: 8, Links: 16, Operations: 3
+[2026-04-17 16:59:27.950] [INFO]   - ISA bytecode: 3 instructions
+[2026-04-17 16:59:27.961] [INFO]   - Saved to: C:\Users\canna\.hive\models\sh-wave-lattice\demo\intermediate\test_demo.isa
+[2026-04-17 16:59:27.975] [SUCCESS] [1/8] ✅ Parsing SVG-3D (ms)
+[2026-04-17 16:59:28.003] [INFO] [2/8] Mapping to XVM...
+[2026-04-17 16:59:28.047] [INFO]   - ISA Instructions: 3
+[2026-04-17 16:59:28.060] [INFO]   - XVM Bytecode: 42 bytes
+[2026-04-17 16:59:28.073] [INFO]   - Saved to: C:\Users\canna\.hive\models\sh-wave-lattice\demo\intermediate\test_demo.xvmb
+[2026-04-17 16:59:28.091] [SUCCESS] [2/8] ✅ Mapping to XVM (ms)
+[2026-04-17 16:59:28.111] [INFO] [3/8] Executing XVM...
+[2026-04-17 16:59:28.145] [INFO]   - Generated 20 trace snapshots
+[2026-04-17 16:59:28.159] [INFO]   - Steps covered: 1-20 (inject, propagate, collapse)
+[2026-04-17 16:59:28.170] [SUCCESS] [3/8] ✅ Executing XVM (ms)
+[2026-04-17 16:59:28.187] [INFO] [4/8] Exporting traces...
+[2026-04-17 16:59:28.215] [INFO]   - Exported 20 traces
+[2026-04-17 16:59:28.223] [INFO]   - Saved to: C:\Users\canna\.hive\models\sh-wave-lattice\demo\intermediate\traces.json
+[2026-04-17 16:59:28.232] [SUCCESS] [4/8] ✅ Exporting traces (ms)
+[2026-04-17 16:59:28.242] [INFO] [5/8] Tokenizing...
+[2026-04-17 16:59:28.292] [INFO]   - Generated 202 tokens from 20 traces
+[2026-04-17 16:59:28.304] [INFO]   - Saved to: C:\Users\canna\.hive\models\sh-wave-lattice\demo\intermediate\tokens.bin
+[2026-04-17 16:59:28.314] [SUCCESS] [5/8] ✅ Tokenizing (ms)
+[2026-04-17 16:59:28.341] [INFO] [6/8] Training GPT-2...
+[2026-04-17 16:59:28.375] [INFO]   - Initial Loss (L_0): 2.8531
+[2026-04-17 16:59:28.385] [INFO]   - Training 50 steps with LR=3E-05
+[2026-04-17 16:59:28.405] [INFO]   - Step 10/50: Loss = 2.7082
+[2026-04-17 16:59:28.418] [INFO]   - Step 20/50: Loss = 2.6186
+[2026-04-17 16:59:28.429] [INFO]   - Step 30/50: Loss = 2.563
+[2026-04-17 16:59:28.439] [INFO]   - Step 40/50: Loss = 2.5334
+[2026-04-17 16:59:28.450] [INFO]   - Step 50/50: Loss = 2.5126
+[2026-04-17 16:59:28.461] [INFO]   - Final Loss (L_n): 2.5126
+[2026-04-17 16:59:28.470] [INFO]   - Convergence: 11.93%
+[2026-04-17 16:59:28.489] [INFO]   - Model saved: C:\Users\canna\.hive\models\sh-wave-lattice\demo\trained_model.safetensors (1 MB)
+[2026-04-17 16:59:28.497] [SUCCESS] [6/8] ✅ Training GPT-2 (ms)
+[2026-04-17 16:59:28.511] [INFO] 
+[2026-04-17 16:59:28.520] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:59:28.529] [INFO] Training Metrics Summary
+[2026-04-17 16:59:28.538] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:59:28.549] [INFO] Initial Loss (L_0):           2.8531
+[2026-04-17 16:59:28.559] [INFO] Final Loss (L_n):             2.5126
+[2026-04-17 16:59:28.569] [INFO] Convergence Rate:             11.93%
+[2026-04-17 16:59:28.579] [INFO] Training Steps:               50
+[2026-04-17 16:59:28.587] [INFO] Learning Rate:                3E-05
+[2026-04-17 16:59:28.598] [INFO] Model Size:                   1 MB
+[2026-04-17 16:59:28.607] [INFO] 
+[2026-04-17 16:59:28.619] [INFO] Total Pipeline Time:          0.78s
+[2026-04-17 16:59:28.632] [INFO] 
+[2026-04-17 16:59:28.641] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:59:28.651] [INFO] ✅ PIPELINE COMPLETE
+[2026-04-17 16:59:28.660] [INFO] ═══════════════════════════════════════════════════════════════
+[2026-04-17 16:59:28.669] [INFO] Results saved to: C:\Users\canna\.hive\models\sh-wave-lattice\demo\pipeline_results.json
+[2026-04-17 16:59:28.679] [INFO] Log file:        C:\Users\canna\.hive\models\sh-wave-lattice\demo\pipeline.log
+[2026-04-17 16:59:28.692] [INFO] 

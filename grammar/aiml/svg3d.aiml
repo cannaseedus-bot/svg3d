@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="2.0" xmlns:svg3d="urn:kuhul:svg3d:aiml:1.0">
+  <!--
+    svg3d.aiml — FUNCTIONAL grammar for the SH-Wave-Lattice SVG-3D surface (.kuhul_V3/Kuhul-3D).
+    Revision 2: native svg3d namespaced extension elements (svg3d:inject, svg3d:propagate,
+    svg3d:collapse, svg3d:compare, svg3d:route, svg3d:memory.store, svg3d:memory.retrieve,
+    svg3d:probe, svg3d:classify, svg3d:program.load) instead of bare emit-candidates — following
+    the reviewer's proposed advanced-AIML-extension form. Map/Fold/Accumulate are COMPOSITION
+    operators at this layer (aiml-only; not new VM opcodes).
+
+    AUTHORITY LAW (unchanged): every svg3d:* element carries authority="candidate". These
+    elements bind intent to the SVG3D operations; they execute nothing. Dispatch to the wave VM
+    requires: XCFE admission + GPU parity gate (162/162 OPEN — optical-processor OP-4) +
+    grammar-application review. Every field reference binds via <get name="svg3d.field"/>.
+    Status: PROPOSED, conceptual_only.
+  -->
+
+  <category>
+    <pattern>SVG3D INJECT NODE * BAND *</pattern>
+    <template>
+      <svg3d:inject authority="candidate" node_index="star1" band_binding="star2" amplitude="1.0" phase="0.0">
+        <svg3d:node><star index="1"/></svg3d:node>
+        <svg3d:band><star index="2"/></svg3d:band>
+        <svg3d:field><get name="svg3d.field"/></svg3d:field>
+      </svg3d:inject>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D PROPAGATE *</pattern>
+    <template>
+      <svg3d:propagate authority="candidate">
+        <svg3d:steps><star/></svg3d:steps>
+        <svg3d:field><get name="svg3d.field"/></svg3d:field>
+      </svg3d:propagate>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D COLLAPSE</pattern>
+    <template>
+      <svg3d:collapse authority="candidate" scope="global">
+        <svg3d:field><get name="svg3d.field"/></svg3d:field>
+      </svg3d:collapse>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D COLLAPSE NODE *</pattern>
+    <template>
+      <svg3d:collapse authority="candidate" scope="node">
+        <svg3d:node><star/></svg3d:node>
+        <svg3d:field><get name="svg3d.field"/></svg3d:field>
+      </svg3d:collapse>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D PROBE NODE * BAND *</pattern>
+    <template>
+      <svg3d:probe authority="candidate">
+        <svg3d:node><star index="1"/></svg3d:node>
+        <svg3d:band><star index="2"/></svg3d:band>
+        <svg3d:field><get name="svg3d.field"/></svg3d:field>
+      </svg3d:probe>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D STORE MEMORY *</pattern>
+    <template>
+      <svg3d:memory.store authority="candidate" bounded="256">
+        <svg3d:key><star/></svg3d:key>
+        <svg3d:field><get name="svg3d.field"/></svg3d:field>
+      </svg3d:memory.store>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D RETRIEVE MEMORY *</pattern>
+    <template>
+      <svg3d:memory.retrieve authority="candidate">
+        <svg3d:key><star/></svg3d:key>
+      </svg3d:memory.retrieve>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D COMPARE PATTERN *</pattern>
+    <template>
+      <svg3d:compare authority="candidate" sentinel="1e6">
+        <svg3d:pattern_id><star/></svg3d:pattern_id>
+        <svg3d:field><get name="svg3d.field"/></svg3d:field>
+      </svg3d:compare>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D CLASSIFY NODE *</pattern>
+    <template>
+      <svg3d:classify authority="candidate">
+        <svg3d:node><star/></svg3d:node>
+        <svg3d:field><get name="svg3d.field"/></svg3d:field>
+      </svg3d:classify>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D ROUTE BELOW *</pattern>
+    <template>
+      <svg3d:route authority="candidate" law="ROUTING_ONLY">
+        <svg3d:threshold><star/></svg3d:threshold>
+        <svg3d:last_result><get name="svg3d.last_result"/></svg3d:last_result>
+      </svg3d:route>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D LOAD PROGRAM *</pattern>
+    <template>
+      <svg3d:program.load authority="candidate">
+        <svg3d:path><star/></svg3d:path>
+        <svg3d:target_field><get name="svg3d.field"/></svg3d:target_field>
+      </svg3d:program.load>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D HALT</pattern>
+    <template>
+      <svg3d:halt authority="candidate">
+        <svg3d:field><get name="svg3d.field"/></svg3d:field>
+      </svg3d:halt>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D MAP *</pattern>
+    <template>
+      <svg3d:map authority="candidate" layer="composition only">
+        <svg3d:transform><star/></svg3d:transform>
+        <svg3d:field><get name="svg3d.field"/></svg3d:field>
+      </svg3d:map>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D FOLD *</pattern>
+    <template>
+      <svg3d:fold authority="candidate" layer="composition only">
+        <svg3d:reduction><star/></svg3d:reduction>
+        <svg3d:field><get name="svg3d.field"/></svg3d:field>
+      </svg3d:fold>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SVG3D ACCUMULATE</pattern>
+    <template>
+      <svg3d:accumulate authority="candidate" layer="composition only">
+        <svg3d:field><get name="svg3d.field"/></svg3d:field>
+        <svg3d:history><get name="svg3d.history"/></svg3d:history>
+      </svg3d:accumulate>
+    </template>
+  </category>
+
+  <category>
+    <pattern>WHAT CAN SVG3D DO</pattern>
+    <template>
+      SVG3D speaks its own operations through this grammar: inject, propagate, collapse,
+      probe, compare, classify, route, store and retrieve memory, load program, halt — plus
+      map, fold and accumulate as composition at the grammar layer, not the VM. The
+      mathematics lives in svg3d.mml, extracted from the wave VM itself. I can propose any
+      of it; the lattice runs only what admission admits — and its GPU kernel still owes
+      CPU parity.
+    </template>
+  </category>
+
+</aiml>

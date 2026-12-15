@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<program name="test_wave_basic" type="wave_exploration">
+    <!-- Simple 3-node test program -->
+    
+    <!-- Nodes in 3D space -->
+    <node id="n0" pos="0,0,0" band="0" energy="0.0"/>
+    <node id="n1" pos="1,0,0" band="1" energy="0.0"/>
+    <node id="n2" pos="0.5,0.866,0" band="2" energy="0.0"/>
+    
+    <!-- Links connecting nodes -->
+    <link from="n0" to="n1" coupling="0.1"/>
+    <link from="n1" to="n2" coupling="0.1"/>
+    <link from="n2" to="n0" coupling="0.1"/>
+    
+    <!-- Operations: inject → propagate → read -->
+    <op type="inject" node="n0" band="2" amplitude="1.5" steps="1"/>
+    <op type="propagate" steps="5"/>
+    <op type="collapse"/>
+    <op type="read" node="n0" band="2"/>
+</program>

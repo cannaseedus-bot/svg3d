@@ -1,0 +1,35 @@
+{
+  "tests": [
+    {
+      "status": "pass",
+      "count": 6,
+      "name": "ngram_extraction"
+    },
+    {
+      "id": "9a55131e",
+      "status": "pass",
+      "name": "block_creation"
+    },
+    {
+      "status": "pass",
+      "name": "isa_compilation",
+      "instructions": 4
+    },
+    {
+      "status": "pass",
+      "name": "serialization",
+      "json_length": 1241
+    },
+    {
+      "status": "pass",
+      "name": "compression",
+      "compressed_bytes": 1
+    },
+    {
+      "name": "block_store",
+      "status": "pass"
+    }
+  ],
+  "status": "all_pass",
+  "timestamp": "2026-04-17T15:34:18.8068884-07:00"
+}

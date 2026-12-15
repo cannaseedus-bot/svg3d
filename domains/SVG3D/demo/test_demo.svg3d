@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Phase 6C Demo: Learnable Wave Lattice Pattern -->
+<!-- Topology: 2x4 grid with 8 nodes -->
+<!-- Pattern: Wave injection at center, radial propagation -->
+<!-- Goal: Produce meaningful metrics for neural network learning -->
+<svg-3d name="demo_pattern" type="isa_execution" version="1.0">
+  
+  <!-- Node topology: 2x4 grid -->
+  <!-- Row 0: n0 n1 n2 n3 -->
+  <!-- Row 1: n4 n5 n6 n7 -->
+  <nodes>
+    <!-- Row 0 (y=0) -->
+    <node id="n0">
+      <position x="0.0" y="0.0" z="0.0"/>
+      <frequency band="0" frequency="0.1"/>
+      <frequency band="1" frequency="0.3"/>
+      <frequency band="2" frequency="0.5"/>
+    </node>
+    <node id="n1">
+      <position x="1.0" y="0.0" z="0.0"/>
+      <frequency band="0" frequency="0.1"/>
+      <frequency band="1" frequency="0.3"/>
+      <frequency band="2" frequency="0.5"/>
+    </node>
+    <node id="n2">
+      <position x="2.0" y="0.0" z="0.0"/>
+      <frequency band="0" frequency="0.1"/>
+      <frequency band="1" frequency="0.3"/>
+      <frequency band="2" frequency="0.5"/>
+    </node>
+    <node id="n3">
+      <position x="3.0" y="0.0" z="0.0"/>
+      <frequency band="0" frequency="0.1"/>
+      <frequency band="1" frequency="0.3"/>
+      <frequency band="2" frequency="0.5"/>
+    </node>
+    
+    <!-- Row 1 (y=1) -->
+    <node id="n4">
+      <position x="0.0" y="1.0" z="0.0"/>
+      <frequency band="0" frequency="0.1"/>
+      <frequency band="1" frequency="0.3"/>
+      <frequency band="2" frequency="0.5"/>
+    </node>
+    <node id="n5">
+      <position x="1.0" y="1.0" z="0.0"/>
+      <frequency band="0" frequency="0.1"/>
+      <frequency band="1" frequency="0.3"/>
+      <frequency band="2" frequency="0.5"/>
+    </node>
+    <node id="n6">
+      <position x="2.0" y="1.0" z="0.0"/>
+      <frequency band="0" frequency="0.1"/>
+      <frequency band="1" frequency="0.3"/>
+      <frequency band="2" frequency="0.5"/>
+    </node>
+    <node id="n7">
+      <position x="3.0" y="1.0" z="0.0"/>
+      <frequency band="0" frequency="0.1"/>
+      <frequency band="1" frequency="0.3"/>
+      <frequency band="2" frequency="0.5"/>
+    </node>
+  </nodes>
+  
+  <!-- Connectivity: Grid with neighbor coupling -->
+  <!-- Horizontal: weight 0.1, Vertical: weight 0.05 -->
+  <links>
+    <!-- Row 0 horizontal edges -->
+    <link source="n0" target="n1" weight="0.1" band="2"/>
+    <link source="n1" target="n2" weight="0.1" band="2"/>
+    <link source="n2" target="n3" weight="0.1" band="2"/>
+    
+    <!-- Row 1 horizontal edges -->
+    <link source="n4" target="n5" weight="0.1" band="2"/>
+    <link source="n5" target="n6" weight="0.1" band="2"/>
+    <link source="n6" target="n7" weight="0.1" band="2"/>
+    
+    <!-- Vertical edges -->
+    <link source="n0" target="n4" weight="0.05" band="2"/>
+    <link source="n4" target="n0" weight="0.05" band="2"/>
+    
+    <link source="n1" target="n5" weight="0.05" band="2"/>
+    <link source="n5" target="n1" weight="0.05" band="2"/>
+    
+    <link source="n2" target="n6" weight="0.05" band="2"/>
+    <link source="n6" target="n2" weight="0.05" band="2"/>
+    
+    <link source="n3" target="n7" weight="0.05" band="2"/>
+    <link source="n7" target="n3" weight="0.05" band="2"/>
+    
+    <!-- Cross-band coupling -->
+    <link source="n5" target="n5" weight="0.02" band="0_to_1"/>
+    <link source="n5" target="n5" weight="0.03" band="1_to_2"/>
+  </links>
+  
+  <!-- Operations: INJECT PROPAGATE COLLAPSE -->
+  <operations>
+    <!-- INJECT: Energy spike at center n5, band 2 -->
+    <operation type="inject" node="n5" band="2" amplitude="1.5" phase="0.0"/>
+    
+    <!-- PROPAGATE: Spread energy over network -->
+    <operation type="propagate" steps="5" damping="0.1" cross_band="true"/>
+    
+    <!-- COLLAPSE: Measure final coherence and band activation -->
+    <operation type="collapse"/>
+  </operations>
+  
+  <!-- Metadata -->
+  <metadata>
+    <description>Phase 6C demo: 8 node grid with center wave injection</description>
+    <created>2024-01-15T10:00:00Z</created>
+    <seed>42</seed>
+    <topology>grid_2x4</topology>
+    <pattern_type>radial_wave_injection</pattern_type>
+  </metadata>
+  
+</svg-3d>

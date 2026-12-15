@@ -1,0 +1,1282 @@
+{
+  "schema": "kuhul.svg3d-sync.v1",
+  "generated": "2026-12-12",
+  "entries": {
+    "domains/SVG3D/src/DIAGRAM.md": {
+      "sha256": "sha256:933f633f4a0152cc74ecdd8bb70b4fea15317e4bbccccd552a4c9c98be7b0649",
+      "bytes": 562,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\DIAGRAM.md",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/attractor_trainer.cpp": {
+      "sha256": "sha256:d9de8f133dc742e4f716b0597385eda606fcd138e5e99176919762976f1b1ec3",
+      "bytes": 5237,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\attractor_trainer.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/attractor_trainer.h": {
+      "sha256": "sha256:d90c18d47a0664ed31ec366e71c9bffd559f4c2f13bc65950bcdc1b009f73529",
+      "bytes": 2724,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\attractor_trainer.h",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/buffer_manager.cpp": {
+      "sha256": "sha256:2b78e03379129a5d45f8a6d14b7ec29ffc285cabe9e5c659c14440e1ce64ee97",
+      "bytes": 1748,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\buffer_manager.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/buffer_manager.h": {
+      "sha256": "sha256:72eb8e5a4b2edbeb9ec1a6fa1d4f1f855b6f9c5f49f39e5dd506200e231af987",
+      "bytes": 779,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\buffer_manager.h",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/collapse.cpp": {
+      "sha256": "sha256:33443b90d25e3348d5638c5e707d28ba18bb8192d4d291b770c531c2ea30f8fb",
+      "bytes": 591,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\collapse.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/collapse.h": {
+      "sha256": "sha256:3035d110a20bc88d3122e8b778ffdd0f72b16d39ad8dc3b11b94f16598a6f758",
+      "bytes": 271,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\collapse.h",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/geodesic.cpp": {
+      "sha256": "sha256:f17a30c8506d164b0f916473c78a0ec4f2933e5cca860b3b1824ac10a89da7dc",
+      "bytes": 3885,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\geodesic.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/geodesic.h": {
+      "sha256": "sha256:4cae254158b4c59d6cbee3aceebb30c79c8da856a3d15449fdd7e3c672168502",
+      "bytes": 240,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\geodesic.h",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/gpu_attractor_detector.cpp": {
+      "sha256": "sha256:db6973d3a27f1b39d2efa61de7bf3040a5422bbb67968ada24dd75ece297ba63",
+      "bytes": 8219,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\gpu_attractor_detector.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/gpu_attractor_detector.h": {
+      "sha256": "sha256:b6771b2fb2157d8fa6dc7539f86ca337cf1a9b2d80976a60b083fa86f58218ce",
+      "bytes": 1765,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\gpu_attractor_detector.h",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/gpu_multi_dispatcher.cpp": {
+      "sha256": "sha256:d3f4d3fb04c8e23385f01f2b8cd806cf8ac17f8a3e88bd5ce2324aa68cad89d5",
+      "bytes": 9431,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\gpu_multi_dispatcher.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/gpu_multi_dispatcher.h": {
+      "sha256": "sha256:bea1f64d9125f76457f29fda838eef9b69d801b60925ab0fead25eda916cf045",
+      "bytes": 1873,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\gpu_multi_dispatcher.h",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/gpu_opcode_dispatcher.cpp": {
+      "sha256": "sha256:46e43915efe022630ef619a0e7d766904f4c91ae636c7b510e7d3bbe44447e72",
+      "bytes": 9377,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\gpu_opcode_dispatcher.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/gpu_opcode_dispatcher.h": {
+      "sha256": "sha256:b31532435bb584feff25762f74b5c4bae1d92ab3b909bc50762c3952b42e8b99",
+      "bytes": 2707,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\gpu_opcode_dispatcher.h",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/gpu_parity_simple.cpp": {
+      "sha256": "sha256:a61f60fa1b531776de2961fd94b379c646fe03cd1803fe9198cf58cddf565944",
+      "bytes": 4471,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\gpu_parity_simple.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/gpu_parity_validator.cpp": {
+      "sha256": "sha256:2c45a3af661d62d878a118d0c009b7a8815502b0799a4fa6cbad677f93b0a9bb",
+      "bytes": 6586,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\gpu_parity_validator.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/gpu_parity_validator.h": {
+      "sha256": "sha256:e6e864e472f25643e8ff7fda12990264be0a2d31cfa657efde67bcfcb9aba533",
+      "bytes": 1240,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\gpu_parity_validator.h",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/main.cpp": {
+      "sha256": "sha256:971bfa11e7a6d5441531c3f94a97f2ddbd58740fbd09f2fa0f0e45be393a2416",
+      "bytes": 4390,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\main.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/optical_processor.cpp": {
+      "sha256": "sha256:0094ff775d8f4caea8039dcf4311f051f749e9ea56f1e8e0a93199559ba859f9",
+      "bytes": 3600,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\optical_processor.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/optical_processor.h": {
+      "sha256": "sha256:2892945e0515d0b2866611e2e9d8deafea8118bf92f1e3ea832e211fce82dddd",
+      "bytes": 1329,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\optical_processor.h",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/projection.cpp": {
+      "sha256": "sha256:9790525d60326562c374cfea71430249b012ba168532f0dd0edee899c7b61000",
+      "bytes": 2301,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\projection.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/projection.h": {
+      "sha256": "sha256:5cacff7807cd629aeddb0ef7443073f14509d8c30aeeb26c8b606fe5e1d352bc",
+      "bytes": 319,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\projection.h",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/runtime.cpp": {
+      "sha256": "sha256:ff13d5e55a07e750f5134e2a0091e856636504eeb6b0824be742137111cb068f",
+      "bytes": 2217,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\runtime.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/runtime.h": {
+      "sha256": "sha256:ef0975c73364cb0baa548b6d768b9a275370b448031382bcf99338c8289ccf82",
+      "bytes": 781,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\runtime.h",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/sh_kernel.cpp": {
+      "sha256": "sha256:4c19bd1800037d12635c62ed7c901dceaa1291d2098f020cd6a39b00df414f76",
+      "bytes": 1090,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\sh_kernel.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/sh_kernel.h": {
+      "sha256": "sha256:8760b330a1c5cf2c5dbeec2814b5bfb97d923e6fa6f2473f0c055ff911cf11c3",
+      "bytes": 210,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\sh_kernel.h",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/svg_compiler.cpp": {
+      "sha256": "sha256:8af8d1839adf348b04ccad078b184dc3c04b98012384e172f40525049c553cef",
+      "bytes": 9280,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\svg_compiler.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/svg_compiler.h": {
+      "sha256": "sha256:386abb11243963b2b1fd920812c097cd0851458b0d539a2b30df288a47f517bb",
+      "bytes": 1825,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\svg_compiler.h",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/vm_instruction.h": {
+      "sha256": "sha256:247655826f03026dc66647257c2bba2f16f04e8ed115ad6a422acd38141f9a9e",
+      "bytes": 3112,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\vm_instruction.h",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/wave_vm.cpp": {
+      "sha256": "sha256:64724a06ef1f4513c410e6e1c46e2566d9b3d5b787d48de175f00f523d888b77",
+      "bytes": 5776,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\wave_vm.cpp",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/src/wave_vm.h": {
+      "sha256": "sha256:2103a59fcf482c8c48419f90aea75cf445820975d5398a26917cf588987f51f8",
+      "bytes": 1386,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\src\\wave_vm.h",
+      "domain": "svg3d",
+      "status": "NATIVE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/gpu/DIAGRAM.md": {
+      "sha256": "sha256:fe21b563dc82509e140de321af81e989ff670a235607bae842f31ea0b2a25f46",
+      "bytes": 509,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\gpu\\DIAGRAM.md",
+      "domain": "svg3d",
+      "status": "WAVE GPU KERNEL SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/gpu/attractor_detection_kernel.hlsl": {
+      "sha256": "sha256:58d503365e7bdf5da7889ba7a04489f007dab2eeb3138df3e81eeec3fd8cb3ec",
+      "bytes": 5956,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\gpu\\attractor_detection_kernel.hlsl",
+      "domain": "svg3d",
+      "status": "WAVE GPU KERNEL SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/gpu/multi_dispatch_orchestrator.hlsl": {
+      "sha256": "sha256:73582564ffa9ce606e000c3776f62eb024e6076a9992465b599e6f76a75073fa",
+      "bytes": 4776,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\gpu\\multi_dispatch_orchestrator.hlsl",
+      "domain": "svg3d",
+      "status": "WAVE GPU KERNEL SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/gpu/opcode_kernels.hlsl": {
+      "sha256": "sha256:43897789c3b540e0a55c3150954563096855e0a4233f63e275028840f4ab7b6f",
+      "bytes": 5928,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\gpu\\opcode_kernels.hlsl",
+      "domain": "svg3d",
+      "status": "WAVE GPU KERNEL SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/gpu/sh_propagate.hlsl": {
+      "sha256": "sha256:0c4de2f13c772c9dc50baf98932763c5e130d19f6efad0138d346431316351af",
+      "bytes": 1651,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\gpu\\sh_propagate.hlsl",
+      "domain": "svg3d",
+      "status": "WAVE GPU KERNEL SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/gpu/sh_vm_compute.hlsl": {
+      "sha256": "sha256:14ae0d68d619a1164bacd09d6b4feda364e4d448c38100538c0b63a6cbd0986c",
+      "bytes": 5370,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\gpu\\sh_vm_compute.hlsl",
+      "domain": "svg3d",
+      "status": "WAVE GPU KERNEL SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/gpu/wave_vm_fused.hlsl": {
+      "sha256": "sha256:e2bb5470441cfa61d71e67fd9bc4acab6bac9ea1bb46064ec6ec01c45f9a7dbe",
+      "bytes": 4846,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\gpu\\wave_vm_fused.hlsl",
+      "domain": "svg3d",
+      "status": "WAVE GPU KERNEL SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/gpu/wave_vm_fused_simple.hlsl": {
+      "sha256": "sha256:b1d134c41b92e2ff07acc103d5c7ae03e3dcef527d918bd50d6ed0913bb61102",
+      "bytes": 1718,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\gpu\\wave_vm_fused_simple.hlsl",
+      "domain": "svg3d",
+      "status": "WAVE GPU KERNEL SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/atomic/AtomicBlockEngine.ps1": {
+      "sha256": "sha256:ea779dbf46b146d3f704e0db1d8403ce9e41652747430a3ea338fad145607140",
+      "bytes": 15306,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\atomic\\AtomicBlockEngine.ps1",
+      "domain": "svg3d",
+      "status": "PHASE-4 MACHINERY",
+      "note": ""
+    },
+    "domains/SVG3D/atomic/AtomicBridgeWaveVm.ps1": {
+      "sha256": "sha256:620abc32f1dcdff72170e7d5f54a519c4c963677abb70142e70c66ef93bcbf28",
+      "bytes": 7632,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\atomic\\AtomicBridgeWaveVm.ps1",
+      "domain": "svg3d",
+      "status": "PHASE-4 MACHINERY",
+      "note": ""
+    },
+    "domains/SVG3D/atomic/EvolutionEngine.ps1": {
+      "sha256": "sha256:c0ca513a9bfc1196df3b35abe5c906f17607fa08ce13e101f3516e58eb081fd3",
+      "bytes": 13299,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\atomic\\EvolutionEngine.ps1",
+      "domain": "svg3d",
+      "status": "PHASE-4 MACHINERY",
+      "note": ""
+    },
+    "domains/SVG3D/atomic/README.md": {
+      "sha256": "sha256:5fd9151f5c09212d081d7b1b8daa59b4b07e3689e4bfd30422270bbdf7dfe2c4",
+      "bytes": 11132,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\atomic\\README.md",
+      "domain": "svg3d",
+      "status": "PHASE-4 MACHINERY",
+      "note": ""
+    },
+    "domains/SVG3D/atomic/asx.ps1": {
+      "sha256": "sha256:1b967191529d91ca903b777413df0b7b1fb2ef51adc201a663f5e116291a7478",
+      "bytes": 15098,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\atomic\\asx.ps1",
+      "domain": "svg3d",
+      "status": "PHASE-4 MACHINERY",
+      "note": ""
+    },
+    "domains/SVG3D/atomic/test-atomic-pipeline.ps1": {
+      "sha256": "sha256:d05a98820fada5a41c5a324e478610b9387aa1de133424377c4cbd3b12df0249",
+      "bytes": 8806,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\atomic\\test-atomic-pipeline.ps1",
+      "domain": "svg3d",
+      "status": "PHASE-4 MACHINERY",
+      "note": ""
+    },
+    "domains/SVG3D/atomic/test-integration.ps1": {
+      "sha256": "sha256:fa25b5f7e89b60f22a6025d64c8a3b704cd792cec0c4ff48abc06f4a72cfbc93",
+      "bytes": 7752,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\atomic\\test-integration.ps1",
+      "domain": "svg3d",
+      "status": "PHASE-4 MACHINERY",
+      "note": ""
+    },
+    "domains/SVG3D/atomic/test-phase4-discovery.ps1": {
+      "sha256": "sha256:9f688e7fd1665793250224073404f396533da38cac541ca0c7912f25009539af",
+      "bytes": 7627,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\atomic\\test-phase4-discovery.ps1",
+      "domain": "svg3d",
+      "status": "PHASE-4 MACHINERY",
+      "note": ""
+    },
+    "domains/SVG3D/atomic/test-pipeline-simple.ps1": {
+      "sha256": "sha256:575d4f36239e1532d7e1c3164156fa5d11c06d44d174edc909cc4cb875f53c10",
+      "bytes": 4723,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\atomic\\test-pipeline-simple.ps1",
+      "domain": "svg3d",
+      "status": "PHASE-4 MACHINERY",
+      "note": ""
+    },
+    "domains/SVG3D/atomic/test-results.json": {
+      "sha256": "sha256:5f73c41e2c2912690c99ae1c047cc1a4fb7a73d19885d5896313d3ad0ecb9e55",
+      "bytes": 658,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\atomic\\test-results.json",
+      "domain": "svg3d",
+      "status": "PHASE-4 MACHINERY",
+      "note": ""
+    },
+    "domains/SVG3D/demo/DIAGRAM.md": {
+      "sha256": "sha256:d06f96e3462678097c6f5bf0c363b4b6259a62b9ef9d26e0e19b7be82fa137cb",
+      "bytes": 789,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\demo\\DIAGRAM.md",
+      "domain": "svg3d",
+      "status": "DEMO ARTIFACT lineage",
+      "note": ""
+    },
+    "domains/SVG3D/demo/pipeline.log": {
+      "sha256": "sha256:ca3e9e26a9708122b7fe3f9da023bc84f7830a8b434de6a958b5b232afcc212d",
+      "bytes": 12201,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\demo\\pipeline.log",
+      "domain": "svg3d",
+      "status": "DEMO ARTIFACT lineage",
+      "note": ""
+    },
+    "domains/SVG3D/demo/pipeline.ps1": {
+      "sha256": "sha256:02c62afda17d13b11d03faab2eee876ec162d0b21c0f7de75e2cf2de78a13d2d",
+      "bytes": 19533,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\demo\\pipeline.ps1",
+      "domain": "svg3d",
+      "status": "DEMO ARTIFACT lineage",
+      "note": ""
+    },
+    "domains/SVG3D/demo/pipeline_results.json": {
+      "sha256": "sha256:8644a0c20f96f6377c77cb3657a18e83c6c4ed7bac3b083a4b7f596c3a545ca8",
+      "bytes": 909,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\demo\\pipeline_results.json",
+      "domain": "svg3d",
+      "status": "DEMO ARTIFACT lineage",
+      "note": ""
+    },
+    "domains/SVG3D/demo/quality_check.ps1": {
+      "sha256": "sha256:4f6abe4609dda73ec8ad4e995805efc60f201c890523ab86a050d90811c5383b",
+      "bytes": 5889,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\demo\\quality_check.ps1",
+      "domain": "svg3d",
+      "status": "DEMO ARTIFACT lineage",
+      "note": ""
+    },
+    "domains/SVG3D/demo/test_demo.svg3d": {
+      "sha256": "sha256:f24c6646c0a2d0846f98c04e54110d785a678d1d277e887b1e7da607cdc86c32",
+      "bytes": 4262,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\demo\\test_demo.svg3d",
+      "domain": "svg3d",
+      "status": "DEMO ARTIFACT lineage",
+      "note": ""
+    },
+    "domains/SVG3D/demo/trained_model.safetensors": {
+      "sha256": "sha256:943bdb5d379da7d279cfd69959e3913ce8226f8be9bc216239060c6792ffd8fb",
+      "bytes": 1048748,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\demo\\trained_model.safetensors",
+      "domain": "svg3d",
+      "status": "DEMO ARTIFACT lineage",
+      "note": ""
+    },
+    "domains/SVG3D/demo/intermediate\\DIAGRAM.md": {
+      "sha256": "sha256:5b083f9e20b206ab7378e74fb96534ca4dc64614f4445f21ff7460e6ea1ea5e8",
+      "bytes": 494,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\demo\\intermediate\\DIAGRAM.md",
+      "domain": "svg3d",
+      "status": "DEMO ARTIFACT lineage",
+      "note": ""
+    },
+    "domains/SVG3D/demo/intermediate\\test_demo.isa": {
+      "sha256": "sha256:5cfd4365cb84acfdbacef753d2ffe782af98f8987341952a4f1bf67743f5a879",
+      "bytes": 74,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\demo\\intermediate\\test_demo.isa",
+      "domain": "svg3d",
+      "status": "DEMO ARTIFACT lineage",
+      "note": ""
+    },
+    "domains/SVG3D/demo/intermediate\\test_demo.xvmb": {
+      "sha256": "sha256:23c7852db36649b4c06b7fc0811e6db249879a12394a937668397c549b0d391c",
+      "bytes": 42,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\demo\\intermediate\\test_demo.xvmb",
+      "domain": "svg3d",
+      "status": "DEMO ARTIFACT lineage",
+      "note": ""
+    },
+    "domains/SVG3D/demo/intermediate\\tokens.bin": {
+      "sha256": "sha256:3179604da555d72ed2ceab65db7a61efb6ea46dcb75293e5d971add618810f01",
+      "bytes": 202,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\demo\\intermediate\\tokens.bin",
+      "domain": "svg3d",
+      "status": "DEMO ARTIFACT lineage",
+      "note": ""
+    },
+    "domains/SVG3D/demo/intermediate\\traces.json": {
+      "sha256": "sha256:e415a70090f1c08c48b2bf742a1786774c7b8ae1850460c001daef1c686b4492",
+      "bytes": 10146,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\demo\\intermediate\\traces.json",
+      "domain": "svg3d",
+      "status": "DEMO ARTIFACT lineage",
+      "note": ""
+    },
+    "domains/SVG3D/examples/DIAGRAM.md": {
+      "sha256": "sha256:9d0c1f7c8126d535cb7e4c4006f940140da0147ed3dba791123fc5ce50e8753d",
+      "bytes": 474,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\examples\\DIAGRAM.md",
+      "domain": "svg3d",
+      "status": "PROGRAM CORPUS",
+      "note": ""
+    },
+    "domains/SVG3D/examples/test_phase5.svg3d": {
+      "sha256": "sha256:06b2c7674b6341d8ad3ead246a81fa71487f54527d32e99a9a78a6c83b4a25a2",
+      "bytes": 1311,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\examples\\test_phase5.svg3d",
+      "domain": "svg3d",
+      "status": "PROGRAM CORPUS",
+      "note": ""
+    },
+    "domains/SVG3D/examples/test_phase5_v2.svg3d": {
+      "sha256": "sha256:c7d41ec8ae464285fa5f545c8c732b067ede1b85e98334ecaca93f19785f0fce",
+      "bytes": 1339,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\examples\\test_phase5_v2.svg3d",
+      "domain": "svg3d",
+      "status": "PROGRAM CORPUS",
+      "note": ""
+    },
+    "domains/SVG3D/examples/test_wave_basic.svg3d": {
+      "sha256": "sha256:bf6b22569db8c7c8ca8a9dab2631055407e5ff1c4bce6a11f08fc4fbd6f8593e",
+      "bytes": 780,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\examples\\test_wave_basic.svg3d",
+      "domain": "svg3d",
+      "status": "PROGRAM CORPUS",
+      "note": ""
+    },
+    "domains/SVG3D/examples/test_wave_program.svg3d": {
+      "sha256": "sha256:90427046c8af1cf26b8e97a702f1af8d489b83fbc23b991c827c2206aeb91e1c",
+      "bytes": 1776,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\examples\\test_wave_program.svg3d",
+      "domain": "svg3d",
+      "status": "PROGRAM CORPUS",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/CMakeLists.txt": {
+      "sha256": "sha256:b1439550de4345c18aef60f2a4f7ebd776c27a584a1945e30bcbcdeb64224491",
+      "bytes": 2697,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\CMakeLists.txt",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/DIAGRAM.md": {
+      "sha256": "sha256:9fc2a6123b10db0d33c0d863176d8da7fe422620a252e3a69d7bdf2551897eee",
+      "bytes": 722,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\DIAGRAM.md",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/ISA_BRIDGE_GUIDE.md": {
+      "sha256": "sha256:0a3d832706f26f2d3af0092d445521479b90c927050b710abdd359c8722bd142",
+      "bytes": 9583,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\ISA_BRIDGE_GUIDE.md",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/ISA_REFERENCE.md": {
+      "sha256": "sha256:a6a29ab0ada00e87ee19186eddb60b2ae2b5754d2009ec0fd9e9656a504c1703",
+      "bytes": 9180,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\ISA_REFERENCE.md",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/OVERLAY_INTEGRATION_SUMMARY.md": {
+      "sha256": "sha256:f30beddbef562763a6ec71246c6253c6bbe6cb685b4ea5f785f17294e2676db0",
+      "bytes": 7928,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\OVERLAY_INTEGRATION_SUMMARY.md",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/PHASE5_DELIVERY.md": {
+      "sha256": "sha256:f631c6651ef96c48a0321c209d17894e35d43349dbac7a378c10ddca8c8e53ef",
+      "bytes": 10734,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\PHASE5_DELIVERY.md",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/PHASE6A_DELIVERY.md": {
+      "sha256": "sha256:c7998409a911c68b644b8c3a28081f8bb6de1e0057c46daf474969c1bc27dbf1",
+      "bytes": 9153,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\PHASE6A_DELIVERY.md",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/QUICK_REFERENCE.md": {
+      "sha256": "sha256:c04730a85de496bf0ef37799e18a0ae1242668306925f085a16c6799e64c45ad",
+      "bytes": 2119,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\QUICK_REFERENCE.md",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/QUICK_START.md": {
+      "sha256": "sha256:91c3b37611d6f2648894fae0941140bcf9b2d65cd3ad82a6ff8a00af72250a4a",
+      "bytes": 4802,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\QUICK_START.md",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/README_PHASE6A.md": {
+      "sha256": "sha256:7ec5be3d0a041ca0dcaf706d1b18433571f811a80d763adca715e647728f7e69",
+      "bytes": 10344,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\README_PHASE6A.md",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/WebView2.h": {
+      "sha256": "sha256:fbbf286f36f2de60940a53f6c1aefe0c6f964115c56179ab83207c276ea64f89",
+      "bytes": 1217,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\WebView2.h",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/WebView2_stub.h": {
+      "sha256": "sha256:eb286057314dc5dcd07792c2b5de1cbe1d0d9b93e832350a2b054733d733a7c1",
+      "bytes": 889,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\WebView2_stub.h",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/index.html": {
+      "sha256": "sha256:0a35d7fb4fd5cc9ddda9a3c32fcc528e82b86eb797248a4431e0ed5f22b7c565",
+      "bytes": 17353,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\index.html",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/index.original.html": {
+      "sha256": "sha256:d67da33388149b7c01bc1266fc330283e2c77e36927afa352cd987cbc78f55a3",
+      "bytes": 16136,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\index.original.html",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/integration_test.js": {
+      "sha256": "sha256:d3348c5f9d80ab3694e13c2b4562cea972bc8d08a4a42ab557268a9d184e1af2",
+      "bytes": 8629,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\integration_test.js",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/ipc_input.txt": {
+      "sha256": "sha256:c8421759a4377adc0e8aafdb675c00093bed968d0afcfaa3d09202756483acd8",
+      "bytes": 841,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\ipc_input.txt",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/isa_executor.js": {
+      "sha256": "sha256:c623ff03ea619e380e214e07fc1e881aea5030c302472ce566747bcf03d626f9",
+      "bytes": 10512,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\isa_executor.js",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/isa_to_xvm_mapper.cpp": {
+      "sha256": "sha256:4201940d607083fae92684dfa843b343ae3cef2b35f7b9772ec9d5e5eb802d44",
+      "bytes": 10831,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\isa_to_xvm_mapper.cpp",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/isa_to_xvm_mapper.h": {
+      "sha256": "sha256:58e59e45e9af86d2a4640c88b382dab94131f66ab58a268165d7ef4653770d05",
+      "bytes": 4287,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\isa_to_xvm_mapper.h",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/main.cpp": {
+      "sha256": "sha256:1327fa6fc12ee3e798e4b38cf9df4b435305da8ce03fb64c1885ec05d9c41f19",
+      "bytes": 1828,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\main.cpp",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/manifest.json": {
+      "sha256": "sha256:b1e45698ce4027ced76185cf4d35b2d60c2173607984cdef47c0b4d5c9af1fca",
+      "bytes": 801,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\manifest.json",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/mapping_table.md": {
+      "sha256": "sha256:f82ea9669f25d2aca34a594f177baabe16da37ebac0334e6963eee0787b88701",
+      "bytes": 10180,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\mapping_table.md",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/profiles.js": {
+      "sha256": "sha256:02d4b04557cd22d5223e92f72388ef08f8b18f1f002d8ec3b2c060827a44dca1",
+      "bytes": 2906,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\profiles.js",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/round_trip_test.cpp": {
+      "sha256": "sha256:3b8469071b46865d922b98ca656b2069febb3147aba81cbb05cf4217c6a3101d",
+      "bytes": 13791,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\round_trip_test.cpp",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/round_trip_test_results.json": {
+      "sha256": "sha256:ffd845cf0dce7e0eb9f5b7c18b7e17c31acc54a8ad2b2e39e7c47b765d5cd7d5",
+      "bytes": 518,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\round_trip_test_results.json",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/routes.js": {
+      "sha256": "sha256:2f6fead41b4606e41f92a519fabfc3bedad591513a692c2353cc9044ad87c4eb",
+      "bytes": 1193,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\routes.js",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/sh_renderer.js": {
+      "sha256": "sha256:c9db9d25ad4a7d234de41838d8409f0b4429830b908045eb204e9ba86d253b31",
+      "bytes": 17157,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\sh_renderer.js",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/svg3d_isa_bridge.js": {
+      "sha256": "sha256:ddffc0fa338e08b5b24d4f27da4e14ffe1030912bdaa4d1fbc6301fac3be8c9e",
+      "bytes": 8055,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\svg3d_isa_bridge.js",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/svg3d_parser.js": {
+      "sha256": "sha256:e2e9dbd34d61f698d33cc6d66074010b6fed42f3dd1cb23b5877897c4690f386",
+      "bytes": 14201,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\svg3d_parser.js",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/sw.js": {
+      "sha256": "sha256:84405079e707ea22e05c2244490f2316bee028cba1c669d30e06f35ccd8743e6",
+      "bytes": 1127,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\sw.js",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/test_debug_overlay.html": {
+      "sha256": "sha256:040317e8842ef64cd611c1fe64c0c3732a8e2d59e2d09e3c7c0f65826d74450f",
+      "bytes": 21035,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\test_debug_overlay.html",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/test_isa_pipeline.html": {
+      "sha256": "sha256:ba465e2bf23359149db37ab2b5b12f5edc78402720285270701158dac0526e06",
+      "bytes": 12993,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\test_isa_pipeline.html",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/test_program.svg3d": {
+      "sha256": "sha256:c8421759a4377adc0e8aafdb675c00093bed968d0afcfaa3d09202756483acd8",
+      "bytes": 841,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\test_program.svg3d",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/test_program_isa.svg3d": {
+      "sha256": "sha256:b717db6ac8ad7d7d04bca3e524bb1af88425a34e90128e042a5efe0fa5b1ef23",
+      "bytes": 1677,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\test_program_isa.svg3d",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/test_wave_basic.xvmb": {
+      "sha256": "sha256:18bf05d8b14d91660c98d6871b0b3a7613765f7878621354434035beed3b08b2",
+      "bytes": 42,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\test_wave_basic.xvmb",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/viewer/validate.js": {
+      "sha256": "sha256:37cf670bf7558305a03821645ef536c1289ba5cc62aaa079209d33b0e9919b43",
+      "bytes": 1771,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\viewer\\validate.js",
+      "domain": "svg3d",
+      "status": "OBSERVABLE EXECUTION SURFACE",
+      "note": ""
+    },
+    "domains/SVG3D/trainer/DIAGRAM.md": {
+      "sha256": "sha256:c40e8ae46f06f5a8bb176f81a87d90da0698a10f7176c63341d224344dd3a1d9",
+      "bytes": 617,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\trainer\\DIAGRAM.md",
+      "domain": "svg3d",
+      "status": "TRAINING PIPELINE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/trainer/PHASE6B_COMPLETE.md": {
+      "sha256": "sha256:ee80089c09ac6db5068e9b6296c601c30e181af92000760e6ca6b61dd4082389",
+      "bytes": 13315,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\trainer\\PHASE6B_COMPLETE.md",
+      "domain": "svg3d",
+      "status": "TRAINING PIPELINE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/trainer/tokenizer.py": {
+      "sha256": "sha256:478e98db44cec81de98373ede295e456a61d4f921680b59aeb546fade8100ebe",
+      "bytes": 6903,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\trainer\\tokenizer.py",
+      "domain": "svg3d",
+      "status": "TRAINING PIPELINE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/trainer/trace_exporter.cpp": {
+      "sha256": "sha256:fc47c1a48b6f5f755eb9822ac93f9c7b8c773ca9334de2ecace99ac6e1871f39",
+      "bytes": 5273,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\trainer\\trace_exporter.cpp",
+      "domain": "svg3d",
+      "status": "TRAINING PIPELINE SOURCE",
+      "note": ""
+    },
+    "domains/SVG3D/trainer/training_wrapper.ps1": {
+      "sha256": "sha256:2aa4ca81a1662660001936e0d5c91d668fda357c10ff942f3d114611d604c871",
+      "bytes": 6914,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\domains\\SVG3D\\trainer\\training_wrapper.ps1",
+      "domain": "svg3d",
+      "status": "TRAINING PIPELINE SOURCE",
+      "note": ""
+    },
+    "grammar/aiml/chen.aiml": {
+      "sha256": "sha256:e6ca3456a939188812d888e9fb75674e30f2a57622420242a53d085cd489b897",
+      "bytes": 11942,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\aiml\\chen.aiml",
+      "domain": "aiml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/aiml/daemon-behavior-modes.extension.json": {
+      "sha256": "sha256:1b2f01458f72f3546372315657eaa5a70e4c4847a87a44429937af38b64968a0",
+      "bytes": 44271,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\aiml\\daemon-behavior-modes.extension.json",
+      "domain": "aiml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/aiml/daemon-modes.aiml": {
+      "sha256": "sha256:4b0ad58a5c2bfcd13f98c862fb30bb3ce06229adcab2b9155dfec53bb855491a",
+      "bytes": 20645,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\aiml\\daemon-modes.aiml",
+      "domain": "aiml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/aiml/daemon-modes.expanded.aiml": {
+      "sha256": "sha256:219773a6f92b6893019a73043867cd88e4aa95b45bc8fe426bd8165cd191c68c",
+      "bytes": 49398,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\aiml\\daemon-modes.expanded.aiml",
+      "domain": "aiml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/aiml/kuhul-phases.aiml": {
+      "sha256": "sha256:641909e895f4445502b8de620dc5b123cf78a2daeafcc205282e01573a09802a",
+      "bytes": 30694,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\aiml\\kuhul-phases.aiml",
+      "domain": "aiml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/aiml/pop.aiml": {
+      "sha256": "sha256:273007d5e0a7c6136a5979e9e9fe9e08756603dd4dddd1d3ee28384178679263",
+      "bytes": 16193,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\aiml\\pop.aiml",
+      "domain": "aiml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/aiml/sek.aiml": {
+      "sha256": "sha256:76c71e8b10242e4870cc25111f7699c7da00c11124b22201b1c8d9b68f8bbeeb",
+      "bytes": 13250,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\aiml\\sek.aiml",
+      "domain": "aiml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/aiml/svg3d.aiml": {
+      "sha256": "sha256:179d0f1a43bc7593cbf6dbd396da5c94f940b491f28e301f05c62ff0ec918882",
+      "bytes": 6007,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\aiml\\svg3d.aiml",
+      "domain": "aiml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/aiml/svg3d.trace.aiml": {
+      "sha256": "sha256:694018627fca59ee62fed11d3953f63df8d481a9719e0d63a1ceb67bb53d025a",
+      "bytes": 5747,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\aiml\\svg3d.trace.aiml",
+      "domain": "aiml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/aiml/wo.aiml": {
+      "sha256": "sha256:9e593e5482e22a03160289548299069d3338bf295f22685f0fbe10a0a93b1718",
+      "bytes": 7553,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\aiml\\wo.aiml",
+      "domain": "aiml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/aiml/xcfe.aiml": {
+      "sha256": "sha256:eaea42e9b372af49fffa145b94f760e83d9bf2042b100090267b6d383e96e494",
+      "bytes": 395,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\aiml\\xcfe.aiml",
+      "domain": "aiml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/aiml/xul.aiml": {
+      "sha256": "sha256:0eb6e5d7c31ee5166420d3d96ee5545273975f50c9638fc590d46b72b1b53e83",
+      "bytes": 10623,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\aiml\\xul.aiml",
+      "domain": "aiml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/aiml/yax.aiml": {
+      "sha256": "sha256:406540243362bdd54f6b16e1caf36fefdeabcd63771903bf2fd699a15b2ed65d",
+      "bytes": 8750,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\aiml\\yax.aiml",
+      "domain": "aiml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/mml/map-filter-fold.mml": {
+      "sha256": "sha256:3fcfd26fa537e462956ee9504f529f0c0d1e9862190c48305985e0719a2c121c",
+      "bytes": 5424,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\mml\\map-filter-fold.mml",
+      "domain": "mml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/mml/metric_graph.mml": {
+      "sha256": "sha256:9e15b9e1f99d202e923c3a08a64704563a892d82910b064c3938fac10aef0615",
+      "bytes": 24159,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\mml\\metric_graph.mml",
+      "domain": "mml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/mml/phase-driver-chen.mml": {
+      "sha256": "sha256:d02c59e04e10559429988042fef4ff4c9b41453db76c04480c4e3a27ed6c85b5",
+      "bytes": 5365,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\mml\\phase-driver-chen.mml",
+      "domain": "mml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/mml/phase-driver-pop.mml": {
+      "sha256": "sha256:8ad3c3be5ed45508dc39b7e8bd4545b73509eb474e7f37bae507593d8fde3700",
+      "bytes": 5246,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\mml\\phase-driver-pop.mml",
+      "domain": "mml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/mml/phase-driver-sek.mml": {
+      "sha256": "sha256:33479176f08895cee28f10288792733802c4c25f8248de12994e8f622e3f352e",
+      "bytes": 5428,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\mml\\phase-driver-sek.mml",
+      "domain": "mml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/mml/phase-driver-wo.mml": {
+      "sha256": "sha256:12f29cbcc14aa3799af2303881d26c458361ba159129a7261910edfe43a7e058",
+      "bytes": 5277,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\mml\\phase-driver-wo.mml",
+      "domain": "mml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/mml/svg3d.mml": {
+      "sha256": "sha256:6b5ecac101479ea5e29296dfe55a2bcce05bae861500a7cfd4ed6650b70788f7",
+      "bytes": 9326,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\mml\\svg3d.mml",
+      "domain": "mml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/gml_compiler_aiml.runtime-grammar.ebnf": {
+      "sha256": "sha256:f56ebaba375700d3e3a42919d816ed8c48803af775c493c4d8d88191da78fb67",
+      "bytes": 2178,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\gml_compiler_aiml.runtime-grammar.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/gml_compiler_algebra-isa.ebnf": {
+      "sha256": "sha256:1bfe34411b1f3dbc26115392379297bd96189118c6e91be7b081929faa420f52",
+      "bytes": 16350,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\gml_compiler_algebra-isa.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/gml_compiler_cfpc-mu.runtime.ebnf": {
+      "sha256": "sha256:9db5c6392c8e5fd013f6fd167ff11af38cd27cb599d046a39fbb8b95c13de197",
+      "bytes": 7169,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\gml_compiler_cfpc-mu.runtime.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/gml_compiler_filter.ebnf": {
+      "sha256": "sha256:2f1f2278ab4e09ec44f7ade470c9366cdd5e9f7f2d1d6419053765f38c312295",
+      "bytes": 5861,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\gml_compiler_filter.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/gml_compiler_fold-kernel.ebnf": {
+      "sha256": "sha256:fe05ffcdb13a2022ef2649d8af08c57c841145509336f1349368b8d7697e5816",
+      "bytes": 8861,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\gml_compiler_fold-kernel.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/gml_compiler_graphscript.runtime-grammar.ebnf": {
+      "sha256": "sha256:96ede15726754019a2a6185215b3fe24124d02be4aa458e7f2351e1b363de9ff",
+      "bytes": 27001,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\gml_compiler_graphscript.runtime-grammar.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/gml_compiler_kuhul-fold-algebra.ebnf": {
+      "sha256": "sha256:15fcaf9ccfe7a8860445488529bdb0591fa869fbbb94cb4dc7be8217a2bed284",
+      "bytes": 10807,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\gml_compiler_kuhul-fold-algebra.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/gml_compiler_map.ebnf": {
+      "sha256": "sha256:21e1dd0c2f8d8ebda27036e3d033de88bbdfd9647dcb58e71c6320cf162315dd",
+      "bytes": 6258,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\gml_compiler_map.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/gml_compiler_reduce.ebnf": {
+      "sha256": "sha256:3968223d883f0a601ba1388c5b5e30753e519d9f813f5aa69a3bf708e5f9a39a",
+      "bytes": 6760,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\gml_compiler_reduce.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/gml_compiler_scfml.runtime-grammar.ebnf": {
+      "sha256": "sha256:60912e8eb7fbb4c63b26ffe95847174c27968d70adeb60acbc59ff23a008bec2",
+      "bytes": 4906,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\gml_compiler_scfml.runtime-grammar.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/gml_mathml_mathml.compiler.ebnf": {
+      "sha256": "sha256:3451bcca2a27bbcf2d100b4e65a44b29a46719f913b639b56d5bf10492ca353a",
+      "bytes": 8086,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\gml_mathml_mathml.compiler.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/gml_mathml_mathml.generator.ebnf": {
+      "sha256": "sha256:ca06985b9bf945744455d09258af689fa596c808348c22798694ee406cb74766",
+      "bytes": 6897,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\gml_mathml_mathml.generator.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/gml_mathml_mathml.parser.ebnf": {
+      "sha256": "sha256:a5adc917f9b029276aff025d86fe841b61ebe7c04bebe3ef649d37793e575e70",
+      "bytes": 5412,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\gml_mathml_mathml.parser.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/gravity-key.runtime.ebnf": {
+      "sha256": "sha256:49e90ff4244d327222f405f66430ec5aeae3ea695e5260c643f7608c33521a49",
+      "bytes": 1696,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\gravity-key.runtime.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/key-grammar-json.runtime.v4.ebnf": {
+      "sha256": "sha256:dbba821e7547aff3256cca5ccbfc0b633a9726ac9f11da317d4f007375a78f12",
+      "bytes": 27880,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\key-grammar-json.runtime.v4.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/kuhul-daemon.model-edit.compiler.ebnf": {
+      "sha256": "sha256:b0cff73efbc0e51dd4707e41ede2967c31164b42a321ecfe77d5f7fae849d82e",
+      "bytes": 4801,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\kuhul-daemon.model-edit.compiler.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/kuhul-daemon.model-edit.parser.ebnf": {
+      "sha256": "sha256:c8dba43aa108578f32e09b4918c018bd5bdfc7ef64d537e1ec02e41e4f89ba8f",
+      "bytes": 2734,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\kuhul-daemon.model-edit.parser.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/rule-jsonl.compiler.ebnf": {
+      "sha256": "sha256:ef0bcb3fe463ea96be91221b3bfdf2908418fdb04db3995bb25668e7261cb0fc",
+      "bytes": 7844,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\rule-jsonl.compiler.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/rule-jsonl.generator.ebnf": {
+      "sha256": "sha256:414d5a98f0f44e8bea65dc9f065998379e80c7c4fd70e20f830cb6ff4847d940",
+      "bytes": 5105,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\rule-jsonl.generator.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/rule-jsonl.parser.ebnf": {
+      "sha256": "sha256:4cc3015607ee481d1ea2e9b025d7fbd9da27b73e6c5106dcee8cd1c47d6bebfb",
+      "bytes": 5769,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\rule-jsonl.parser.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/ebnf/tool-call-key.ebnf": {
+      "sha256": "sha256:6fb6163dfa39a95885c2b4fa1c5ea61dbcf82080143ac6645fcb353949ec879d",
+      "bytes": 11014,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\ebnf\\tool-call-key.ebnf",
+      "domain": "ebnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/gbnf/mathml-content.gbnf": {
+      "sha256": "sha256:ffdc526be4d2d792543e2b856824c71165e2daccb25abd68cbf7f8fa3a63e33a",
+      "bytes": 1425,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\gbnf\\mathml-content.gbnf",
+      "domain": "gbnf",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/compiler/graph-convergence.svg": {
+      "sha256": "sha256:716c52c2753dd74bd0f0e7d5c1f37b4e4ba51bc6c63e4a8c79820b2f3bfd325e",
+      "bytes": 3278,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\compiler\\graph-convergence.svg",
+      "domain": "compiler",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/mathml/phase-position-x.mml": {
+      "sha256": "sha256:fdad4929d514baae901bbedef2b1b9716836aff45b8a7c2a96821052162e9893",
+      "bytes": 259,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\mathml\\phase-position-x.mml",
+      "domain": "mathml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/mathml/phase-position-y.mml": {
+      "sha256": "sha256:19ef0d4b64f052ec13afaf79c567b2c9b6563971c406cf69f2158033c58c851e",
+      "bytes": 259,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\mathml\\phase-position-y.mml",
+      "domain": "mathml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "grammar/mathml/vector-relations.mml": {
+      "sha256": "sha256:21bacce78b381eb245340e7b7e96eff5b709e58e2275f07e96db86a674696eda",
+      "bytes": 344,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\grammar\\mathml\\vector-relations.mml",
+      "domain": "mathml",
+      "status": "GRAMMAR",
+      "note": ""
+    },
+    "documentation/OPCODES.md": {
+      "sha256": "sha256:03b164757c341b3d0a2bb6afa296084966bdbe1a6b6b0c36f115ed3d5b9589a5",
+      "bytes": 6038,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\OPCODES.md",
+      "domain": "documentation",
+      "status": "DOMAIN REFERENCE",
+      "note": ""
+    },
+    "documentation/BINFORMAT.md": {
+      "sha256": "sha256:9c2ee96bb885657a1a8e89f3d89bb31b58647b5106cdb1ac5f3c6d13ed5bef37",
+      "bytes": 7584,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\BINFORMAT.md",
+      "domain": "documentation",
+      "status": "DOMAIN REFERENCE",
+      "note": ""
+    },
+    "schemas/jsonml.gpu-kernel-manifest.v1.example.json": {
+      "sha256": "sha256:874034c4315a7bf6c005d827b65d6472ebb64d4266400592352bb1addba6beea",
+      "bytes": 884,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\schemas\\jsonml.gpu-kernel-manifest.v1.example.json",
+      "domain": "schemas",
+      "status": "SCHEMA EXAMPLE",
+      "note": ""
+    },
+    "schemas/micronaut.aiml.embeddinggemma-vectors.v1.example.json": {
+      "sha256": "sha256:88b336fab3a43b7d7a25ce82de72b3eeb500aacf310de02c5290cb532d3559e1",
+      "bytes": 2132,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\schemas\\micronaut.aiml.embeddinggemma-vectors.v1.example.json",
+      "domain": "schemas",
+      "status": "SCHEMA EXAMPLE",
+      "note": ""
+    },
+    "schemas/sco.registry.example.json": {
+      "sha256": "sha256:6c0e4c25aab204890b1115e90459343fb43f8fb440fcbaa8400573a5197764a4",
+      "bytes": 3543,
+      "origin": "C:\\Users\\canna\\.KUHUL-v1.0.0\\schemas\\sco.registry.example.json",
+      "domain": "schemas",
+      "status": "SCHEMA EXAMPLE",
+      "note": ""
+    }
+  },
+  "counts": {
+    "copied": 159,
+    "skipped": 6
+  }
+}

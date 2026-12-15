@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kuhul Bot · Wave Lattice</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#10211d">
+  <style>
+    :root { color-scheme: dark; --ink:#e7fff4; --muted:#91b4a7; --green:#7dffb2; --blue:#67d7ff; --panel:#10211d; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font:15px system-ui,sans-serif; color:var(--ink); background:radial-gradient(circle at 20% 0,#183d35,#08110f 55%); }
+    .shell { width:min(1120px,100%); margin:auto; padding:24px; }
+    header { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+    .mark { width:42px; height:42px; border:2px solid var(--green); border-radius:50%; box-shadow:0 0 24px #58ffad88; display:grid; place-items:center; color:var(--green); font-weight:800; }
+    h1 { margin:0; font-size:22px; letter-spacing:.08em; } .sub { color:var(--muted); }
+    .grid { display:grid; grid-template-columns:1.3fr .7fr; gap:18px; } .panel { background:#0d1b18dd; border:1px solid #245044; border-radius:16px; padding:18px; box-shadow:0 12px 40px #0005; }
+    .render { position:relative; } svg { width:100%; height:auto; display:block; background:#091512; border-radius:12px; }
+    #video { display:none; position:absolute; inset:12px; background:#050908; border-radius:12px; overflow:hidden; z-index:2; }
+    #video iframe { width:100%; height:100%; border:0; } #video.show { display:block; }
+    .video-fallback { position:absolute; left:18px; bottom:18px; z-index:3; color:#e7fff4; background:#10211dcc; padding:10px 12px; border-radius:8px; }
+    .video-fallback a { color:#7dffb2; font-weight:700; }
+    .close-video { position:absolute; right:8px; top:8px; z-index:3; padding:5px 9px; background:#7dffb2; border:0; border-radius:6px; cursor:pointer; }
+    .edge { stroke:#2e6c5d; stroke-width:2; } .wave { fill:none; stroke:var(--blue); stroke-width:2; stroke-dasharray:5 7; animation:flow 1.7s linear infinite; }
+    .node { fill:#123c32; stroke:var(--green); stroke-width:2; } .node.hot { fill:#245f4d; filter:url(#glow); } text { fill:var(--ink); font-family:inherit; }
+    @keyframes flow { to { stroke-dashoffset:-24; } }
+    .chat { display:flex; flex-direction:column; min-height:390px; } #messages { flex:1; overflow:auto; padding:4px 0 14px; } .msg { margin:8px 0; padding:10px 12px; border-radius:10px; white-space:pre-wrap; } .user { background:#173b32; } .bot { background:#102b3b; border-left:3px solid var(--blue); }
+    form { display:flex; gap:8px; } input { flex:1; min-width:0; background:#08110f; border:1px solid #397262; border-radius:9px; padding:12px; color:var(--ink); } button { border:0; border-radius:9px; padding:0 16px; background:var(--green); color:#062016; font-weight:700; cursor:pointer; }
+    .status { margin-top:10px; color:var(--muted); font-size:12px; }
+    @media(max-width:760px){ .grid{grid-template-columns:1fr;} }
+    .shell{width:min(1640px,100%);padding:28px 32px}
+    header{padding-bottom:20px;border-bottom:1px solid #245044}
+    .grid{grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr);align-items:start}
+    .panel{min-width:0}.chat{height:calc(100dvh - 150px);min-height:440px;max-height:950px;padding:0;overflow:hidden;position:sticky;top:20px}
+    .chat-heading{padding:20px;border-bottom:1px solid #245044;display:flex;gap:12px;align-items:center}
+    .chat-heading strong{display:block}.chat-heading small{color:var(--muted)}
+    .mode-picker{margin-left:auto;display:grid;gap:4px;color:var(--muted);font-size:11px}.mode-picker select{background:#08110f;color:var(--ink);border:1px solid #397262;border-radius:8px;padding:8px;max-width:150px}
+    #messages{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px;display:flex;flex-direction:column;gap:18px;scrollbar-width:thin;scrollbar-color:#397262 #0a1713}
+    ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#0a1713}::-webkit-scrollbar-thumb{background:#397262;border-radius:10px;border:2px solid #0a1713}
+    .turn{display:flex;gap:10px;align-items:flex-end;max-width:90%;align-self:flex-start}.turn.user-turn{align-self:flex-end;flex-direction:row-reverse}
+    .avatar{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#143b32;color:var(--green);border:1px solid #397262}.user-turn .avatar{background:#18394c;color:var(--blue)}
+    .msg{margin:0;padding:12px 15px;line-height:1.55;overflow-wrap:anywhere;border:1px solid #27483e;border-radius:16px 16px 16px 3px}.msg.user{border-radius:16px 16px 3px 16px;background:#21513f}.msg.bot{background:#112b29}
+    .composer{flex-shrink:0;padding:18px;background:#10211d;border-top:1px solid #245044}.composer form{margin:0}.composer button{min-height:46px}
+    .welcome{padding:24px 8px 30px}.eyebrow{color:var(--green);font-size:12px;letter-spacing:.16em;text-transform:uppercase}h2{font-size:clamp(26px,3vw,44px);line-height:1.15;font-weight:500;margin:12px 0}.welcome p{color:var(--muted);max-width:520px;line-height:1.6}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}.cards button{padding:18px;text-align:left;background:#142b23;color:var(--ink);border:1px solid #2b5145;font-weight:500;line-height:1.5}.cards button:hover{border-color:var(--green)}.cards small{display:block;color:var(--muted);margin-top:6px}
+    .surface{padding:20px;margin:0 0 20px;border:1px solid #397262;border-radius:12px}.surface[hidden]{display:none}.surface form{flex-direction:column}.surface label{display:grid;gap:6px;color:var(--muted)}.surface button{padding:12px}.surface p{line-height:1.6;color:var(--muted)}
+    :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+    @media(max-width:900px){.shell{padding:16px}.grid{grid-template-columns:1fr}.chat{position:static;height:70dvh}.cards{grid-template-columns:1fr 1fr}}
+    @media(prefers-reduced-motion:reduce){.wave{animation:none}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header><div class="mark">K</div><div><h1>KUHUL BOT</h1><div class="sub">SVG wave-lattice interface · JsonML/MCP connected</div></div></header>
+    <section class="panel" style="margin-bottom:18px" aria-label="Account">
+      <span id="account-status">Guest · sign in to save chat history</span>
+      <div id="google-login"><div id="g_id_onload" data-client_id="1087870215155-n9umtm2imb5evtbi7o6m997ivtqkncco.apps.googleusercontent.com" data-ux_mode="redirect" data-login_uri="https://chat.kuhul.dev/auth/google/callback" data-auto_prompt="false"></div><div class="g_id_signin" data-type="standard"></div></div>
+      <button id="replay-history" hidden>Replay chat history</button> <button id="logout" hidden>Sign out</button>
+      <button id="enable-notifications">Enable notifications</button>
+    </section>
+    <section class="grid">
+      <div class="panel">
+        <div class="welcome"><span class="eyebrow">Your guided workspace</span><h2>A conversation.<br>A world of possibilities.</h2><p>Tell Kuhul what you want to do. Open a page, shape an idea, or bring something to the stage.</p></div>
+        <div class="cards"><button data-panel="profile">Your space<small>Personalize this browser</small></button><button data-panel="notes">Scratchpad<small>Keep a local note</small></button><button data-panel="connections">Connections<small>Inbox, calls &amp; calendar</small></button></div>
+        <section class="surface" id="surface" hidden aria-live="polite"></section>
+        <div class="render">
+        <svg viewBox="0 0 640 360" role="img" aria-label="Illustrative JsonML phase routing diagram showing Pop, Yax, and Sek">
+          <defs><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <path class="edge" d="M170 130L300 225L430 130Z"/>
+          <path class="wave" d="M170 130L300 225L430 130"/>
+          <g text-anchor="middle"><circle class="node hot" cx="170" cy="130" r="38"/><circle class="node" cx="300" cy="225" r="38"/><circle class="node" cx="430" cy="130" r="38"/><text x="170" y="136">@Pop</text><text x="300" y="231">@Yax</text><text x="430" y="136">@Sek</text></g>
+          <text x="28" y="30" fill="#7dffb2">JSONML PHASE ROUTING · ILLUSTRATIVE</text>
+        </svg><div id="video"><button class="close-video" id="closeVideo">Close</button><iframe id="rickVideo" title="Kuhul video render" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><div class="video-fallback">Inline playback may be blocked. <a href="https://www.youtube.com/watch?v=2kRF8zyy25U" target="_blank" rel="noopener">Watch on YouTube</a></div></div></div>
+        <div class="status">Renderer: SVG · phase routing demo · @Pop → @Yax → @Sek</div>
+      </div>
+      <div class="panel chat"><div class="chat-heading"><span class="avatar" aria-hidden="true">K</span><div><strong>Kuhul</strong><small>Your workspace guide</small></div><label class="mode-picker">Mode<select id="mode" aria-label="Chat mode"><option value="agent">Kuhul Agent</option><option value="model">Model Assist</option></select></label></div><div id="messages" role="log" aria-live="polite" aria-label="Conversation"></div><div class="composer"><form id="chat"><input id="question" aria-label="Message Kuhul" autocomplete="off" placeholder="Ask Kuhul or say ‘show my profile’…"><button>Send</button></form><div class="status" id="status" role="status">Kuhul Agent · local corpus and rules</div></div></div>
+    </section>
+  </main>
+  <script>
+    const messages=document.querySelector('#messages'), input=document.querySelector('#question'), status=document.querySelector('#status');
+    const video=document.querySelector('#video'), rickVideo=document.querySelector('#rickVideo');
+    let player=null, playerReady=false, playbackRequested=false, apiLoading=false;
+    const fallback=document.querySelector('.video-fallback');
+    function createPlayer(){
+      if(player || !playbackRequested)return;
+      const mount=document.createElement('div'); mount.id='rickVideo';
+      document.querySelector('#rickVideo').replaceWith(mount);
+      player=new YT.Player('rickVideo',{
+        width:'100%',height:'100%',host:'https://www.youtube.com',
+        videoId:'2kRF8zyy25U',
+        playerVars:{playsinline:1,origin:location.origin,rel:0},
+        events:{
+          onReady(event){playerReady=true;if(playbackRequested)event.target.playVideo();},
+          onStateChange(event){
+            if(!playbackRequested)return;
+            if(event.data===YT.PlayerState.PLAYING){fallback.hidden=true;status.textContent='Video playing';}
+            else if(event.data===YT.PlayerState.PAUSED)status.textContent='Video paused';
+            else if(event.data===YT.PlayerState.ENDED)status.textContent='Video ended';
+          },
+          onError(event){if(playbackRequested){fallback.hidden=false;status.textContent='YouTube playback error '+event.data+' · use the fallback link';}},
+          onAutoplayBlocked(){if(playbackRequested){fallback.hidden=false;status.textContent='Press Play in the video player';}}
+        }
+      });
+    }
+    window.onYouTubeIframeAPIReady=createPlayer;
+    function isRickRoll(q){return /rick\s*-?\s*roll|never gonna give you up|never gonna let you down/i.test(q);}
+    function playRickRoll(){
+      playbackRequested=true;video.classList.add('show');fallback.hidden=false;
+      status.textContent='Loading YouTube player…';
+      if(playerReady){player.playVideo();return;}
+      if(window.YT?.Player){createPlayer();return;}
+      if(apiLoading)return;
+      apiLoading=true;
+      const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';
+      tag.onerror=()=>{apiLoading=false;tag.remove();status.textContent='YouTube player could not load · use the fallback link';};
+      document.head.append(tag);
+    }
+    document.querySelector('#closeVideo').addEventListener('click',()=>{playbackRequested=false;if(playerReady)player.stopVideo();video.classList.remove('show');status.textContent='Render ready';});
+    function add(kind,text){const row=document.createElement('div');row.className='turn '+kind+'-turn';const avatar=document.createElement('span');avatar.className='avatar';avatar.textContent=kind==='user'?'You':'K';avatar.setAttribute('aria-label',kind==='user'?'You':'Kuhul');const e=document.createElement('div');e.className='msg '+kind;e.textContent=text;row.append(avatar,e);messages.append(row);messages.scrollTop=messages.scrollHeight;}
+    add('bot','Hello! I’m Kuhul. What would you like to do? You can ask me to show your profile, open notes, or show connections.');
+    function showPanel(name){
+      const surface=document.querySelector('#surface');surface.replaceChildren();surface.hidden=false;
+      const title=document.createElement('h3');title.textContent={profile:'Your browser profile',notes:'Scratchpad',connections:'Connect your world'}[name];surface.append(title);
+      const explanation=document.createElement('p');explanation.textContent=name==='connections'?'Inbox, calendars, web search, calls, speech and notifications need connected services. No accounts are connected here yet.':'Saved only in this browser. These entries are not yet sent to bot memory.';surface.append(explanation);
+      if(name!=='connections'){
+        const form=document.createElement('form');const label=document.createElement('label');label.textContent=name==='profile'?'Preferred name':'Your note';const field=document.createElement('input');field.maxLength=2000;const key='kuhul.ui.'+name;try{field.value=localStorage.getItem(key)||'';}catch{}label.append(field);const save=document.createElement('button');save.textContent='Save locally';form.append(label,save);form.onsubmit=e=>{e.preventDefault();try{localStorage.setItem(key,field.value);add('bot','Saved in this browser.');}catch{add('bot','Browser storage is unavailable; your entry was not saved.');}};surface.append(form);
+      }
+      const close=document.createElement('button');close.textContent='Close panel';close.onclick=()=>surface.hidden=true;surface.append(close);
+    }
+    document.querySelectorAll('[data-panel]').forEach(button=>button.onclick=()=>showPanel(button.dataset.panel));
+    document.querySelector('#chat').addEventListener('submit',e=>{
+      const q=input.value.trim();const match=/^(?:show|open)(?: my| the)? (profile|notes|connections)$/i.exec(q);
+      if(!match)return;e.preventDefault();e.stopImmediatePropagation();add('user',q);input.value='';showPanel(match[1]);add('bot','Opened '+match[1]+' in your workspace.');
+    });
+    const mode=document.querySelector('#mode'), modelMessages=[];
+    let replaySessionId='';
+    try{replaySessionId=localStorage.getItem('kuhul.model-session')||crypto.randomUUID();localStorage.setItem('kuhul.model-session',replaySessionId);}catch{replaySessionId=crypto.randomUUID();}
+    mode.addEventListener('change',()=>{status.textContent=mode.value==='agent'?'Kuhul Agent · local corpus and rules':'Model Assist · replies are saved for replay';});
+    document.querySelector('#chat').addEventListener('submit',async e=>{
+      e.preventDefault();const q=input.value.trim();if(!q)return;input.value='';add('user',q);
+      if(isRickRoll(q)){add('bot','Semantic render matched: rick_roll.');playRickRoll();return;}
+      status.textContent=mode.value==='agent'?'Kuhul is working…':'Model is assisting…';
+      try{
+        let data;
+        if(mode.value==='model'){
+          if(modelMessages.length===0&&window.kuhulHistory){const saved=await window.kuhulHistory.events();const last=saved[saved.length-1];const prior=last?.role==='user'&&last.text===q?saved.slice(0,-1):saved;modelMessages.push(...prior.map(event=>({role:event.role==='user'?'user':'assistant',content:event.text})));}
+          modelMessages.push({role:'user',content:q});
+          const r=await fetch('http://127.0.0.1:8789/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({agent_id:'qa',messages:modelMessages,session_id:replaySessionId})});
+          if(!r.ok)throw Error('MCP model HTTP '+r.status);data=await r.json();
+          if(data.success===false)throw Error(data.error||'Model route unavailable');
+          modelMessages.push({role:'assistant',content:data.content});
+          status.textContent='Model Assist · reply recorded · '+(data.session_id||replaySessionId);
+        }else{
+          const r=await fetch('http://127.0.0.1:8789/api/bot/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:q,top_k:5,scene:'kuhul_bot'})});
+          if(!r.ok)throw Error('MCP bot HTTP '+r.status);data=await r.json();
+          status.textContent=data.retrieval?'Kuhul Agent · '+data.retrieval.backend+' vector retrieval':'Kuhul Agent · local bot reply';
+        }
+        add('bot',data.content||data.error||JSON.stringify(data));
+      }catch(err){add('bot',err.message);status.textContent='MCP unavailable';}
+    });
+  </script>
+  <script src="profiles.js"></script>
+  <script src="routes.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</body>
+</html>

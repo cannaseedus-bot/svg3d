@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASX ISA Executor Test</title>
+    <script src="svg3d_parser.js"></script>
+    <script src="isa_executor.js"></script>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0e27;
+            color: #00ff88;
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #00aaff;
+            border-bottom: 2px solid #00ff88;
+            padding-bottom: 10px;
+        }
+        
+        .section {
+            background: rgba(0, 20, 40, 0.5);
+            border: 1px solid #00ff88;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .section h2 {
+            color: #ffaa00;
+            margin-top: 0;
+        }
+        
+        .result {
+            background: rgba(0, 40, 20, 0.3);
+            border-left: 3px solid #00ff88;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        
+        .error {
+            background: rgba(40, 0, 0, 0.3);
+            border-left: 3px solid #ff4444;
+            padding: 10px;
+            margin: 10px 0;
+            color: #ff8888;
+        }
+        
+        .success {
+            background: rgba(0, 40, 0, 0.3);
+            border-left: 3px solid #00ff88;
+            padding: 10px;
+            margin: 10px 0;
+            color: #00ff88;
+        }
+        
+        .metric {
+            display: inline-block;
+            background: rgba(0, 50, 100, 0.3);
+            border: 1px solid #00aaff;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 3px;
+            min-width: 150px;
+        }
+        
+        .metric-label {
+            color: #00aaff;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .metric-value {
+            color: #00ff88;
+            font-size: 18px;
+        }
+        
+        button {
+            background: #00ff88;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background: #00cc66;
+        }
+        
+        pre {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #00ff88;
+            padding: 10px;
+            overflow-x: auto;
+            border-radius: 3px;
+        }
+        
+        .sh-bar {
+            display: inline-block;
+            width: 30px;
+            height: 100px;
+            background: #1a1a2e;
+            border: 1px solid #00ff88;
+            margin: 5px;
+            vertical-align: bottom;
+            position: relative;
+        }
+        
+        .sh-bar-fill {
+            background: linear-gradient(180deg, #ff4444, #00ff88);
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+        }
+        
+        .sh-band-label {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 ASX Phase 5 ISA Executor Test Suite</h1>
+        
+        <div class="section">
+            <h2>Test Controls</h2>
+            <button onclick="testParser()">1. Test SVG-3D Parser</button>
+            <button onclick="testCompiler()">2. Test ISA Compiler</button>
+            <button onclick="testExecutor()">3. Test ISA Executor</button>
+            <button onclick="testFullPipeline()">4. Full Pipeline Test</button>
+            <button onclick="clearResults()">Clear Results</button>
+        </div>
+        
+        <div id="results"></div>
+    </div>
+    
+    <script>
+        const resultsDiv = document.getElementById('results');
+        
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = type;
+            div.textContent = message;
+            resultsDiv.appendChild(div);
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+        
+        function section(title) {
+            const div = document.createElement('div');
+            div.className = 'section';
+            div.innerHTML = `<h2>${title}</h2>`;
+            resultsDiv.appendChild(div);
+            return div;
+        }
+        
+        function clearResults() {
+            resultsDiv.innerHTML = '';
+            log('Results cleared', 'info');
+        }
+        
+        async function testParser() {
+            const sec = section('Test 1: SVG-3D Parser');
+            
+            try {
+                const response = await fetch('test_program_isa.svg3d');
+                const xml = await response.text();
+                
+                const program = SVG3DParser.parse(xml);
+                const stats = program.getStats();
+                
+                if (stats.nodes > 0 && stats.ops > 0) {
+                    log('✓ XML parsed successfully', 'success');
+                    log(`  Nodes: ${stats.nodes}`, 'result');
+                    log(`  Links: ${stats.links}`, 'result');
+                    log(`  Operations: ${stats.ops}`, 'result');
+                    log(`  Total Energy: ${stats.energy.toFixed(3)}`, 'result');
+                } else {
+                    log('✗ Parser returned empty program', 'error');
+                }
+            } catch (e) {
+                log(`✗ Parse error: ${e.message}`, 'error');
+            }
+        }
+        
+        async function testCompiler() {
+            const sec = section('Test 2: ISA Compiler');
+            
+            try {
+                const response = await fetch('test_program_isa.svg3d');
+                const xml = await response.text();
+                const program = SVG3DParser.parse(xml);
+                
+                const compiler = new ISACompiler();
+                const instructions = compiler.compileProgram(program);
+                
+                if (instructions.length > 0) {
+                    log(`✓ Compiled ${instructions.length} ISA instructions`, 'success');
+                    
+                    // Show opcode distribution
+                    const opcodes = {};
+                    for (let ins of instructions) {
+                        opcodes[ins.opcode] = (opcodes[ins.opcode] || 0) + 1;
+                    }
+                    
+                    for (let [op, count] of Object.entries(opcodes)) {
+                        log(`  ${op}: ${count} instruction(s)`, 'result');
+                    }
+                    
+                    // Show first few instructions
+                    log('\nFirst 5 instructions:', 'result');
+                    for (let i = 0; i < Math.min(5, instructions.length); i++) {
+                        const ins = instructions[i];
+                        log(`  [${i}] ${ins.opcode} ${JSON.stringify(ins).substring(0, 60)}`, 'result');
+                    }
+                } else {
+                    log('✗ Compiler produced no instructions', 'error');
+                }
+            } catch (e) {
+                log(`✗ Compilation error: ${e.message}`, 'error');
+            }
+        }
+        
+        async function testExecutor() {
+            const sec = section('Test 3: ISA Executor');
+            
+            try {
+                const response = await fetch('test_program_isa.svg3d');
+                const xml = await response.text();
+                const program = SVG3DParser.parse(xml);
+                
+                const compiler = new ISACompiler();
+                const instructions = compiler.compileProgram(program);
+                
+                const executor = new ISAExecutor(program.metadata || {}, program.nodes);
+                const results = executor.execute(instructions);
+                
+                log('✓ Executor completed successfully', 'success');
+                log(`  Operations executed: ${results.operation_count}`, 'result');
+                log(`  Coherence: ${(results.coherence * 100).toFixed(2)}%`, 'result');
+                log(`  Node Energy Min: ${results.node_min.toFixed(3)}`, 'result');
+                log(`  Node Energy Mean: ${results.node_mean.toFixed(3)}`, 'result');
+                log(`  Node Energy Max: ${results.node_max.toFixed(3)}`, 'result');
+                
+                // Display SH band energies
+                log('\nSH Band Energies:', 'result');
+                let htmlBars = '';
+                for (let i = 0; i < 9; i++) {
+                    const energy = results.sh_bands[i];
+                    htmlBars += `<div class="sh-bar" title="Band ${i}: ${energy.toFixed(3)}">
+                        <div class="sh-bar-fill" style="height: ${Math.min(100, energy * 100)}%"></div>
+                        <div class="sh-band-label">${i}</div>
+                    </div>`;
+                }
+                
+                const barsDiv = document.createElement('div');
+                barsDiv.innerHTML = htmlBars;
+                sec.appendChild(barsDiv);
+                
+            } catch (e) {
+                log(`✗ Execution error: ${e.message}`, 'error');
+                console.error('Full error:', e);
+            }
+        }
+        
+        async function testFullPipeline() {
+            const sec = section('Test 4: Full SVG-3D → ISA → Metrics Pipeline');
+            
+            try {
+                // Step 1: Parse
+                const response = await fetch('test_program_isa.svg3d');
+                const xml = await response.text();
+                log('✓ Step 1: Loaded SVG-3D XML', 'success');
+                
+                // Step 2: Compile
+                const program = SVG3DParser.parse(xml);
+                log('✓ Step 2: Parsed SVG-3D program', 'success');
+                
+                // Step 3: Compile to ISA
+                const compiler = new ISACompiler();
+                const instructions = compiler.compileProgram(program);
+                log(`✓ Step 3: Compiled to ISA (${instructions.length} instructions)`, 'success');
+                
+                // Step 4: Execute
+                const executor = new ISAExecutor(program.metadata || {}, program.nodes);
+                const results = executor.execute(instructions);
+                log('✓ Step 4: Executed ISA program', 'success');
+                
+                // Step 5: Display metrics
+                log('\n📊 Final Metrics:', 'result');
+                
+                const metricsDiv = document.createElement('div');
+                metricsDiv.innerHTML = `
+                    <div class="metric">
+                        <span class="metric-label">Coherence</span>
+                        <span class="metric-value">${(results.coherence * 100).toFixed(1)}%</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Operations</span>
+                        <span class="metric-value">${results.operation_count}</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Node Min Energy</span>
+                        <span class="metric-value">${results.node_min.toFixed(3)}</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Node Mean Energy</span>
+                        <span class="metric-value">${results.node_mean.toFixed(3)}</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Node Max Energy</span>
+                        <span class="metric-value">${results.node_max.toFixed(3)}</span>
+                    </div>
+                `;
+                sec.appendChild(metricsDiv);
+                
+                log('\n✅ FULL PIPELINE TEST COMPLETE', 'success');
+                
+            } catch (e) {
+                log(`✗ Pipeline error: ${e.message}`, 'error');
+                console.error('Full error:', e);
+            }
+        }
+        
+        // Auto-run all tests on load
+        window.addEventListener('load', () => {
+            log('Test suite loaded. Click buttons to run tests.', 'info');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+(* Gravity Key Runtime Grammar *)
+(* Schema: knumatic.gravity-key.runtime/1 *)
+(* Authority: GRAMMAR_ONLY *)
+(* The Gravity Key determines how knowledge attracts, connects and develops — *)
+(* it never grants execution authority, never bypasses XCFE, and never       *)
+(* establishes evidence. Attraction is a routing signal, not a truth claim.  *)
+
+(* Phase composition: Gravity operates within Yax (resolve existing knowledge) *)
+(* and Sek (targeted computation) as an attraction signal for candidate       *)
+(* selection. Ch'en verifies whether the attracted route is actually valid.   *)
+
+GKEY           ::= "<gkey" GKeyAttr ">" GKeyBody "</gkey>" ;
+GKeyAttr       ::= 'g="' GKeyAddress '"' (' radius="' GFloat '"')?
+                 | (' mass="' GFloat '"')?
+                 | (' weight="' GFloat '"')?
+                 | (' energy="' GFloat '"')?
+                 | (' entropy="' GFloat '"')? ;
+GKeyAddress    ::= "G:" GKeyNamespace ;
+GKeyNamespace  ::= Letter ( Letter | Digit | ":" | "_" | "-" )* ;
+GKeyBody       ::= GKeyDirective* ;
+GKeyDirective  ::= AttrDirective | FieldDirective | EvolutionDirective | RefDirective ;
+
+AttrDirective  ::= '<attr' (' k="' AttrKey '"')? (' v="' GFloat '"')? '/>' ;
+FieldDirective ::= '<field' (' id="' GKeyAddress '"')? (' pull="' GFloat '"')? '/>' ;
+EvolutionDirective ::= '<delta' (' e="' GFloat '"')? '/>' ;
+RefDirective   ::= '<ref' ' uri="' AnyURI '"' '/>' ;
+
+AttrKey        ::= "coverage" | "reliability" | "independence" | "relevance"
+                 | "temporal" | "verification" | "contradiction" | "completion" ;
+AnyURI         ::= Letter ( Letter | Digit | ":" | "/" | "." | "_" | "-" )* ;
+GFloat         ::= Digit+ ( "." Digit* )? ;

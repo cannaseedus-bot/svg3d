@@ -1,0 +1,22 @@
+{
+  "name": "Kuhul Guided Workspace",
+  "short_name": "Kuhul",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#08110f",
+  "theme_color": "#10211d",
+  "kuhul": {
+    "schema": "kuhul.browser-routes.v1",
+    "database": {"name": "kuhul-profiles", "version": 1, "stores": ["profiles", "events"]},
+    "key_grammar": "kuhul://self/{resource}/{operation}",
+    "routes": {
+      "kuhul://self/history/read": "history.read",
+      "kuhul://self/history/replay": "history.replay",
+      "kuhul://self/notifications/test": "notifications.test"
+    },
+    "identity": "Server-verified Google sub; self resolves to the signed-in profile",
+    "notification_delivery": "User-triggered local test; background push and scheduled alarms are not configured"
+  }
+}

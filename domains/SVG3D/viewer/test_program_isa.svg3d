@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg-3d name="Phase5TestProgram" type="isa_execution" xmlns="http://asx.framework/svg3d" version="1.0">
+  <metadata>
+    <title>ASX Phase 5 ISA Execution Test</title>
+    <description>Complete test program demonstrating all 7 ISA opcodes</description>
+  </metadata>
+
+  <nodes>
+    <node id="n0" band="0" energy="0.0">
+      <position x="0" y="0" z="0" />
+    </node>
+    <node id="n1" band="1" energy="0.0">
+      <position x="1" y="0" z="0" />
+    </node>
+    <node id="n2" band="2" energy="0.0">
+      <position x="2" y="0" z="0" />
+    </node>
+  </nodes>
+
+  <links>
+    <link source="n0" target="n1" weight="0.05" />
+    <link source="n1" target="n2" weight="0.05" />
+  </links>
+
+  <operations>
+    <!-- Phase 1: Inject energy into nodes -->
+    <operation type="inject" node="n0" band="0" amplitude="1.0" phase="0.0" />
+    <operation type="inject" node="n0" band="1" amplitude="0.8" phase="0.785" />
+    <operation type="inject" node="n1" band="2" amplitude="0.6" phase="1.57" />
+    
+    <!-- Phase 2: Propagate with decay and coupling -->
+    <operation type="propagate" steps="5" />
+    
+    <!-- Phase 3: Collapse to measure coherence -->
+    <operation type="collapse" />
+    
+    <!-- Phase 4: More injections -->
+    <operation type="inject" node="n2" band="3" amplitude="1.2" phase="3.14" />
+    <operation type="inject" node="n2" band="4" amplitude="0.7" phase="4.71" />
+    
+    <!-- Phase 5: Propagate again -->
+    <operation type="propagate" steps="3" />
+    
+    <!-- Phase 6: Final collapse and measurement -->
+    <operation type="collapse" />
+  </operations>
+</svg-3d>

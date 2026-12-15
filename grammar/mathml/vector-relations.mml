@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <!-- Gravity score = mass * relevance / (1 + lambda * radius) -->
+  <apply><divide/>
+    <apply><times/><ci>mass</ci><ci>relevance</ci></apply>
+    <apply><plus/><cn>1</cn><apply><times/><ci>lambda</ci><ci>radius</ci></apply></apply>
+  </apply>
+</math>

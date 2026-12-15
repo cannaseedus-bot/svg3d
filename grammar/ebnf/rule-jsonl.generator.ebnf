@@ -1,0 +1,108 @@
+(* Rule JSONL — canonical source generator grammar, v0.1
+   The generator emits compact RFC 8259 JSON, one CategoryRule per line.
+   Object-member order is not semantically significant. JSONStringEscape is
+   the RFC 8259 string escaping rule. This grammar describes normalized source
+   generation; it does not define a runtime for the generated rules.
+*)
+
+GeneratedDocument = GeneratedRule, { LF, GeneratedRule }, [ LF ] ;
+GeneratedRule    = Object{ "@category": GeneratedCategory } ;
+
+GeneratedCategory
+                 = Object{ "@pattern": JSONStringEscape,
+                           [ "@that": JSONStringEscape ],
+                           [ "@topic": JSONStringEscape ],
+                           "@template": GeneratedNodeSeq } ;
+
+GeneratedNodeSeq = GeneratedNode | Array[ GeneratedNode,
+                                          { ",", GeneratedNode } ] ;
+GeneratedNode    = GeneratedText
+                 | GeneratedStar
+                 | GeneratedSet
+                 | GeneratedGet
+                 | GeneratedSrai
+                 | GeneratedIf
+                 | GeneratedElseIf
+                 | GeneratedFilter
+                 | GeneratedMap
+                 | GeneratedReduce
+                 | GeneratedAccumulate
+                 | GeneratedKnowledgeNode
+                 | GeneratedLiteral ;
+
+GeneratedText   = Object{ "@text": JSONStringEscape } ;
+GeneratedStar   = Object{ "@star": PositiveInteger } ;
+GeneratedSet    = Object{ "@set": Object{ "var": JSONStringEscape,
+                                            "value": GeneratedValue } } ;
+GeneratedGet    = Object{ "@get": Object{ "var": JSONStringEscape } } ;
+GeneratedSrai   = Object{ "@srai": GeneratedNodeSeq } ;
+
+GeneratedIf     = GeneratedSingleIf | GeneratedMultiIf ;
+GeneratedSingleIf
+                 = Object{ "@if": GeneratedCondition,
+                           "@then": GeneratedNodeSeq,
+                           [ "@else": GeneratedNodeSeq ] } ;
+GeneratedMultiIf
+                 = Object{ "@if": Array[ GeneratedBranch,
+                                           { ",", GeneratedBranch } ],
+                           [ "@else": GeneratedNodeSeq ] } ;
+GeneratedBranch
+                 = GeneratedCompareBranch | GeneratedExistsBranch
+                 | GeneratedPredicateBranch ;
+GeneratedCompareBranch
+                 = Object{ "var": JSONStringEscape,
+                           "op": ComparisonOperator,
+                           "value": GeneratedValue,
+                           "@then": GeneratedNodeSeq } ;
+GeneratedExistsBranch
+                 = Object{ "var": JSONStringEscape,
+                           "op": "exists",
+                           "@then": GeneratedNodeSeq } ;
+GeneratedPredicateBranch
+                 = Object{ "@uniq": PatternQuery,
+                           "@then": GeneratedNodeSeq } ;
+GeneratedElseIf = Object{ "@elseif": GeneratedCondition,
+                           "@then": GeneratedNodeSeq,
+                           [ "@else": GeneratedNodeSeq ] } ;
+
+GeneratedFilter = Object{ "@filter": Object{ "input": GeneratedValue,
+                                              "ops": UnaryOpSeq } } ;
+GeneratedMap    = Object{ "@map": Object{ "input": GeneratedValue,
+                                           "ops": UnaryOpSeq } } ;
+GeneratedReduce = Object{ "@reduce": Object{ "input": GeneratedValue,
+                                              "op": BinaryOp,
+                                              "init": JSONValue } } ;
+GeneratedAccumulate
+                 = Object{ "@accumulate": Object{ "input": GeneratedValue,
+                                                   "op": BinaryOp,
+                                                   "init": JSONValue } } ;
+
+GeneratedKnowledgeNode
+                 = IsANode | NotIsANode | DeleteTripleNode
+                 | DeleteSelectNode | SelectNode | UniqNode ;
+GeneratedValue  = GeneratedNode | GeneratedLiteral
+                 | Array[ GeneratedValue, { ",", GeneratedValue } ] ;
+GeneratedLiteral
+                 = JSONStringEscape | JSONNumber | JSONBoolean | JSONNull
+                 | Object[ JSONStringEscape: GeneratedValue, ... ] ;
+
+Canonicalization = ExplicitTextNodes,
+                   ObjectFormGet,
+                   TypedIfForm,
+                   ValidOperatorNames,
+                   ValidSeedContract,
+                   PreserveNodeSequenceOrder ;
+ExplicitTextNodes
+                 = ReplaceBareTextSugarWithGeneratedText ;
+ObjectFormGet   = EmitGetAs(Object{ "@get": Object{ "var": Name } }) ;
+TypedIfForm     = EmitSingleConditionAsObjectValue
+                 | EmitMultiBranchAsArrayValue ;
+PreserveNodeSequenceOrder
+                 = EmitItemsInSourceOrder ;
+
+(* The EBNF reuses validated node, condition, query, operator, and triple
+   productions from rule-jsonl.parser.ebnf. Output string values are escaped
+   as JSON strings. The source contract permits either one node or an array
+   for every node sequence; the generator may preserve that normalized shape.
+   It must not collapse or expand sequences in a way that changes boundaries
+   inside nested value expressions. *)

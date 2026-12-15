@@ -1,0 +1,32 @@
+# mathml-content.gbnf
+# Full Content MathML 3 subset — matches mathml.generator.ebnf and mathml.py.
+# Consumed by mathml.py's resolve_mathml() / XCFE xcfe_math_engine.js.
+# All operators from mathml.py's declared vocabulary.
+#
+# Bounded depth: apply1 (outer) may contain apply2 (inner) or atoms.
+# apply2 (inner) may only contain atoms. Max nesting depth = 2 applies.
+#
+# Single-line rules required for per-request grammar injection via /completion.
+
+root ::= "<math xmlns=\"http://www.w3.org/1998/Math/MathML\">" ws expr ws "</math>"
+
+expr ::= atom | apply1
+
+apply1 ::= "<apply>" ws op-elem ws (atom | apply2) (ws (atom | apply2))? (ws (atom | apply2))? ws "</apply>"
+apply2 ::= "<apply>" ws op-elem ws atom (ws atom)? (ws atom)? ws "</apply>"
+
+atom ::= cn | ci
+
+cn ::= "<cn>" ws number ws "</cn>"
+ci ::= "<ci>" ws ident ws "</ci>"
+
+op-elem ::= arith-op | compare-op | trans-op | round-op | logic-op
+arith-op ::= ("<plus/>" | "<minus/>" | "<times/>" | "<divide/>" | "<power/>" | "<root/>" | "<rem/>" | "<abs/>") ws
+compare-op ::= ("<eq/>" | "<neq/>" | "<lt/>" | "<gt/>" | "<leq/>" | "<geq/>") ws
+trans-op ::= ("<sin/>" | "<cos/>" | "<tan/>" | "<arcsin/>" | "<arccos/>" | "<arctan/>" | "<exp/>" | "<ln/>" | "<log/>") ws
+round-op ::= ("<floor/>" | "<ceiling/>" | "<round/>") ws
+logic-op ::= ("<and/>" | "<or/>" | "<not/>" | "<implies/>") ws
+
+number ::= "-"? [0-9]+ ("." [0-9]+)?
+ident ::= [a-zA-Z] [a-zA-Z0-9_]*
+ws ::= " "?

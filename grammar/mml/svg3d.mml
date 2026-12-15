@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <!--
+    svg3d.mml (revision 3) — Content MathML bindings for the SH-Wave-Lattice, EXTRACTED from the
+    implementation (.kuhul_V3/Kuhul-3D/sh-wave-lattice/src) — the native engine is authoritative.
+    Content dictionary: urn:kuhul:svg3d:v1. Declarative only: runtime lowering, the GPU parity
+    gate (162/162 OPEN) and XCFE admission are all required before any execution.
+    Status: PROPOSED, conceptual_only. Regenerated as one canonical write (revision-3 patch
+    archaeology retired — receipts record the drift and the regeneration).
+  -->
+
+  <semantics>
+    <annotation-xml encoding="MathML-Content">
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">field_init</csymbol><ci>i</ci><ci>j</ci></apply>
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">sh_basis</csymbol><ci>j</ci><ci>theta</ci><ci>phi</ci></apply>
+    </annotation-xml>
+    <annotation encoding="text/plain">[SOURCE: src/optical_processor.cpp :: OpticalProcessor::projectSVG]
+Field seeding (162 geodesic nodes, level 2): theta_i = (i mod 18)/18 * pi ;
+phi_i = (i div 18)/9 * 2pi ; per-band phase offset = phi_i * (j+1) * 0.5 ;
+u_{i,j} = 0.1 * Y_j(theta_i, phi_i) * e^{i*phi_i*(j+1)/2} — both cos and sin components
+initialized (real wave). Y_j is the real spherical-harmonic basis from
+src/sh_kernel.cpp :: evaluateSHBasis (l = 0..2, the COMPLETE degree-2 basis:
+sum_l (2l+1) = 9 — Y00=0.282095, Y1m=0.488603..., Y2m=1.092548/2.185095...).
+    </annotation>
+  </semantics>
+
+  <semantics>
+    <annotation-xml encoding="MathML-Content">
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">inject</csymbol><ci>psi</ci><ci>amplitude</ci><ci>phase</ci></apply>
+      <apply><csymbol cd="urn:kuhul:mml:v1" xml:lang="en">domain_guard</csymbol><ci>node_id</ci><ci>band</ci></apply>
+    </annotation-xml>
+    <annotation encoding="text/plain">[SOURCE: src/wave_vm.cpp :: WaveVM::inject_signal]
+psi_{n,b} := psi_{n,b} + (A*cos(phase), A*sin(phase)) as an (x,y) phasor pair —
+the complex addition A*e^{i*phase}.
+Domain guards: node_id &lt; |field| and band &lt; SH_BANDS(9); out-of-domain injections are
+refused inside the VM — declared here as domain-guarded, not silently permitted.
+    </annotation>
+  </semantics>
+
+  <semantics>
+    <annotation-xml encoding="MathML-Content">
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">propagate</csymbol><ci>field</ci><ci>steps</ci></apply>
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">cross_band_coupling</csymbol><ci>k</ci><cn>0.05</cn>
+        <ci>one-way chain: bands 0..7 receive psi_{b+1} * k; band 8 receives NOTHING
+        (guard j+1 &lt; SH_BANDS makes the mod-9 unreachable — src/wave_vm.cpp L94-98)</ci></apply>
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">phase_rotation_rate</csymbol><ci>b</ci></apply>
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">phasor_normalize</csymbol><ci>v</ci>
+        <ci>zero_state: |v| &gt; 1e-4 ? v/|v| : v unchanged — sub-threshold phasors pass
+        through with multiplier 1.0 (src/wave_vm.cpp L109-116)</ci></apply>
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">bias_injection</csymbol>
+        <ci>epsilon = (0.005, 0.003) — the complex constant 0.005 + 0.003i</ci></apply>
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">decay</csymbol><cn>0.99</cn>
+        <ci>domain decay declared in every .svg3d program</ci></apply>
+    </annotation-xml>
+    <annotation encoding="text/plain">[SOURCE: src/wave_vm.cpp :: WaveVM::op_propagate, L60-134 — EXACT composed order]
+The native PROPAGATE is the composed operator P = D ∘ B ∘ N ∘ R ∘ C, applied per band
+b = 0..8 per node, SYNCHRONOUSLY (reads from the prior step's field, writes to a temp —
+no intra-step leakage). The five stages need not become five public VM instructions; they
+are the internal mathematics of the native function:
+  C — cross-band coupling: psi_b += 0.05 * psi_{b+1} for bands 0..7; band 8 uncoupled
+      (ONE-WAY CHAIN — the guard j+1 &lt; SH_BANDS makes the mod-9 unreachable; not a ring)
+  R — phase rotation: Rot(omega_b) with omega_b = (b+1) * 0.02
+  N — unit-normalization: |v| &gt; 1e-4 ? v/|v| : v unchanged (multiplier 1.0)
+  B — complex bias injection: v += (0.005, 0.003) [= 0.005 + 0.003i]
+  D — decay: v *= 0.99
+Repeated `steps` times per instruction (steps clamped &gt;= 1 by the VM).
+    </annotation>
+  </semantics>
+
+  <semantics>
+    <annotation-xml encoding="MathML-Content">
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">collapse_node</csymbol><ci>n</ci></apply>
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">collapse_global</csymbol><ci>field</ci></apply>
+    </annotation-xml>
+    <annotation encoding="text/plain">[SOURCE: src/collapse.cpp (collapseNode, collapseGlobal)
+    + src/optical_processor.cpp :: readCoherence — identical formula]
+collapse_node(n) = (1/9) * sum_b |psi_{n,b}| ; collapse_global = mean over nodes.
+The scalar observable: mean band magnitude. CPU reference measured 0.9949 on
+test_wave_program. Coherence is MEASURED, never asserted; it feeds OP_ROUTE as last_result.
+    </annotation>
+  </semantics>
+
+  <semantics>
+    <annotation-xml encoding="MathML-Content">
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">compare</csymbol><ci>node_id</ci><ci>pattern_id</ci></apply>
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">route</csymbol><ci>last_result</ci><ci>threshold_f0</ci></apply>
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">classify</csymbol><ci>node_id</ci></apply>
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">memory_store</csymbol><ci>bounded 256</ci></apply>
+    </annotation-xml>
+    <annotation encoding="text/plain">[SOURCE: src/wave_vm.cpp :: op_compare, op_route, classify_node
+    + src/vm_instruction.h L84-114 (pattern_distance, extract_signature, compute_coherence)]
+compare: pattern_distance(pattern, node) = Euclidean distance over the 9 per-band ENERGIES
+(read_band_energy = phasor magnitude) between ONE NODE and the FIELD-MEAN signature —
+precisely: extract_signature AVERAGES band energies over ALL nodes, so patterns are
+field-level signatures and a node compares against the whole field's average spectrum.
+Out-of-range comparisons return the sentinel distance 1e6f, not zero — refusals are loud.
+route: ip &lt;- a if last_result &lt; f0 — a threshold branch on the last measured value.
+classify_node: nearest pattern by distance (UINT32_MAX when none).
+memory store (a=1): extracts the field signature + stability (= coherence at discovery)
++ discovered_frame; bounded MAX_PATTERNS 256.
+    </annotation>
+  </semantics>
+
+  <semantics>
+    <annotation-xml encoding="MathML-Content">
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">parity_deviation</csymbol><ci>cpu_state</ci><ci>gpu_state</ci></apply>
+      <apply><csymbol cd="urn:kuhul:mml:v1" xml:lang="en">admission_gate</csymbol>
+        <apply><csymbol cd="urn:kuhul:svg3d:v1">parity_deviation</csymbol><ci>cpu_state</ci><ci>gpu_state</ci></apply>
+        <cn>0</cn></apply>
+    </annotation-xml>
+    <annotation encoding="text/plain">[SOURCE: src/gpu_parity_simple.cpp :: SimpleParityValidator
+    — the equivalence gate, now EXACT]
+The deviation is THREE distinct mathematical contracts (reviewer ambiguity resolved from source):
+  1. d_v = ||u_cpu(v) - u_gpu(v)||_2 over 18 components (9 bands x cos/sin) — raw per-node
+     floating-point distance (compute_node_distance; no tolerance inside the metric)
+  2. max_error = max_v d_v ; mean_error = mean_v d_v — raw floating-point differences reported
+  3. error_count = #{v : d_v &gt; 0.5} — a tolerance-adjusted MISMATCH COUNT
+     (validate(error_threshold=0.5f)); passed == (error_count == 0) — the admission predicate
+Measured this machine: max 4.692908 ; mean 4.692821 ; 162/162 error nodes ; passed=false
+(GPU 1.50x faster — faster is not equivalent).
+Gate refinement (reviewer): parity must verify INTERMEDIATE STAGES, not only the final
+collapse value — a phase inversion can survive into an apparently acceptable magnitude.
+Stage-level parity (C, R, N, B, D each) is the admissible form of this gate.
+    </annotation>
+  </semantics>
+
+  <semantics>
+    <annotation-xml encoding="MathML-Content">
+      <apply><csymbol cd="urn:kuhul:svg3d:v1">phase_dependent_magnitude</csymbol>
+        <cn>0.98423</cn><cn>0.99577</cn></apply>
+      <apply><csymbol cd="urn:kuhul:mml:v1" xml:lang="en">collapse_aliasing_limitation</csymbol>
+        <ci>mean_magnitude_is_phase_compressed</ci></apply>
+    </annotation-xml>
+    <annotation encoding="text/plain">[DERIVED — from the extracted constants, not measured runtime output]
+Phase-dominant (not phase-only) recurring memory — reviewer term adopted: stage N removes
+magnitude above the threshold, but stage B re-adds the bias epsilon = 0.005 + 0.003i
+(|epsilon| ~ 0.005831) and stage D scales it — so the final magnitude DEPENDS on the current
+phase. Band (double-derived, this receipt's derivation matches the reviewer's):
+0.99*(1 - |epsilon|) = 0.98423  &lt;=  |z_{t+1}|  &lt;=  0.99*(1 + |epsilon|) = 0.99577.
+Collapse aliasing: because collapse() is mean magnitude, DIFFERENT spectral states can
+produce identical collapse values — the observable is phase-compressed. Therefore
+intermediate-stage parity is the admissible equivalence gate (see the parity binding).
+    </annotation>
+  </semantics>
+
+</math>

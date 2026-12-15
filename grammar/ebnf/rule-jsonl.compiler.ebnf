@@ -1,0 +1,182 @@
+(* Rule JSONL — semantic validation and lowering grammar, v0.1
+   This file layers type and contract checks over rule-jsonl.parser.ebnf.
+   It is declarative: the predicates below are part of the grammar contract,
+   not an implementation language.
+*)
+
+Compile        = Parse(Document), Normalize, Validate, Lower ;
+Normalize      = NormalizeNodeSequences,
+                 NormalizeTextSugar,
+                 NormalizeOptionalGetSugar ;
+
+NormalizeTextSugar
+               = InNodeSequence(JSONString)
+                 => Object{ "@text": JSONString } ;
+NormalizeOptionalGetSugar
+               = IfEnabled(Object{ "@get": JSONString })
+                 => Object{ "@get": Object{ "var": JSONString } } ;
+NormalizeNodeSequences
+               = Array[ Node, ... ] in TemplatePosition
+               | Array[ Node, ... ] in ThenPosition
+               | Array[ Node, ... ] in ElsePosition
+               | Array[ Node, ... ] in SraiPosition
+                 => OrderedNodeSequence ;
+
+Validate         = ValidateShapes,
+                   ValidateControl,
+                   ValidateTransforms,
+                   ValidateKnowledge,
+                   ValidateValues ;
+
+ValidateControl  = ValidateIfDispatch,
+                   ValidateBranchConditions,
+                   ValidateNodeSequences ;
+ValidateIfDispatch
+                 = IfValueIsObject => SingleConditionForm
+                 | IfValueIsArray  => MultiBranchForm ;
+SingleConditionForm
+                 = ExactlyOneCondition,
+                   ThenIsSibling,
+                   OptionalElseIsSibling ;
+MultiBranchForm = OneOrMoreBranches,
+                   EachBranchHasExactlyOneCondition,
+                   EachBranchHasThen,
+                   OptionalElseIsSibling ;
+ValidateNodeSequences
+                 = TemplateResult : NodeSequence,
+                   ThenResult : NodeSequence,
+                   ElseResult : NodeSequence,
+                   SraiInput : NodeSequence ;
+NodeSequence    = OneNode | OrderedArrayOfNodes ;
+SequenceEval    = EvaluateLeftToRight(NodeSequence),
+                   ConcatenateResults ;
+MissingElse     = EmptyOutput ;
+TextEvaluation  = ReturnLiteralStringUnchanged ;
+
+ValidateTransforms
+                 = ValidateFilter
+                 | ValidateMap
+                 | ValidateReduce
+                 | ValidateAccumulate ;
+ValidateFilter  = InputType(FirstOp)
+                   = TypeOf(Input),
+                   OutputType(Op[n]) = InputType(Op[n+1]),
+                   ResultType = OutputType(LastOp) ;
+ValidateMap     = InputType(Input) = Array,
+                   ApplyUnaryChainToEachElement,
+                   PreserveOuterArrayLength ;
+UnaryChain      = (String -> String)
+                 | (String -> Number)
+                 | (String -> Array)
+                 | (Array -> String) ;
+ValidateReduce  = InputType(Input) = Array,
+                   ValidateBinaryOpAndInit,
+                   FullTraversal,
+                   ResultType = OpResultType ;
+ValidateAccumulate
+                 = InputType(Input) = Array,
+                   ValidateBinaryOpAndInit,
+                   FullTraversal,
+                   OutputLength = InputLength,
+                   ExcludeSeedFromOutput ;
+
+ValidateBinaryOpAndInit
+                 = AddContract
+                 | MulContract
+                 | NumericSelectionContract
+                 | LexicalSelectionContract
+                 | ConcatContract ;
+AddContract     = Op("add"), InitExactly(Number(0)),
+                   CoerceEachElementWithNum,
+                   EmptyReduceResult(Number(0)) ;
+MulContract    = Op("mul"), InitExactly(Number(1)),
+                   CoerceEachElementWithNum,
+                   EmptyReduceResult(Number(1)) ;
+NumericSelectionContract
+                 = Op("min:num" | "max:num"),
+                   InitParsesWithNum,
+                   ExcludeInitFromComparison,
+                   CoerceEachElementWithNum,
+                   EmptyReduceResult(Num(Init)),
+                   EmptyAccumulateResult(EmptyArray) ;
+LexicalSelectionContract
+                 = Op("min:lex" | "max:lex"),
+                   InitIsString,
+                   ExcludeInitFromComparison,
+                   EveryElementIsString,
+                   CompareByUnicodeCodepointOrder,
+                   EmptyReduceResult(Init),
+                   EmptyAccumulateResult(EmptyArray) ;
+ConcatContract  = Op("concat:" Separator),
+                   InitIsString,
+                   FirstElementResult = Init + Element[1],
+                   LaterElementResult = Previous + Separator + Element,
+                   EmptyReduceResult(Init),
+                   EmptyAccumulateResult(EmptyArray) ;
+
+ValidateKnowledge
+                 = ValidateTripleAssertion,
+                   ValidateTripleRetraction,
+                   ValidateSelection ;
+ValidateSelection
+                 = QueryHasOneIsATriple,
+                   OptionalReturnIsBoundVariable ;
+
+ValidateValues = ValidateNodeValuePositions,
+                 ValidateConditionOperators,
+                 ValidateOperatorPayloads ;
+
+Lower           = TypedNodeGraph,
+                   PreserveSideEffectOrder,
+                   PreserveArrayValuesOutsideNodeSequencePositions ;
+
+(* num() accepts numeric JSON values and strings containing signed integer or
+   floating-point syntax. Empty reduce results for :num are normalized to a
+   number. Selection scans ignore init as a candidate but still validate its
+   mode-specific type. `add` and `mul` require numeric JSON identities. *)
+(* Comparison semantics for @if and treatment of unknown object members are not
+   fully specified by the source reference; a compiler must not infer reducer
+   coercion rules for @if. *)
+
+(* ── Colon-payload pin ─────────────────────────────────────────────────────
+   ValidateOperatorPayloads — concrete predicate (v0.1, 2026-12-08).
+   Applies to every OpNode in the validated tree.  Operators that carry a
+   colon-parameterized payload ("concat:SEP", "min:num", "max:num",
+   "min:lex", "max:lex") must percent-encode literal characters in the
+   payload: ":" → "%3A", "%" → "%25".  Decoding is left-to-right single-pass
+   (standard URI percent-decode: each %XX is decoded exactly once; a bare "%"
+   not followed by two hex digits is a MalformedEscape error). *)
+
+ValidateOperatorPayloads
+               = ForEachOpNode(ValidateOnePayload) ;
+ValidateOnePayload(opStr)
+               = IsSimpleOp(opStr)
+               | Let decoded = PercentDecode(opStr) In
+                 ValidateParamOp(decoded, opStr) ;
+IsSimpleOp(s)  = s = "add" | s = "mul" ;
+
+ValidateParamOp(decoded, raw)
+               = IsNumSelOp(decoded)
+               | IsLexSelOp(decoded)
+               | IsConcatOp(decoded, raw) ;
+IsNumSelOp(s)  = s = "min:num" | s = "max:num" ;
+IsLexSelOp(s)  = s = "min:lex" | s = "max:lex" ;
+IsConcatOp(decoded, raw)
+               = Prefix(decoded, "concat:"),
+                 Let sep = Substring(decoded, 7) In Any(sep),
+                 NoUnescapedPercent(raw) ;
+NoUnescapedPercent(s)
+               = Every "%" in s is followed by HexDigit HexDigit ;
+
+PercentDecode(s)
+               = LeftToRightScan(s,
+                   WhenSee "%", HexDigit, HexDigit => DecodeCodepoint ;
+                   WhenSee "%", Other             => ValidationError(MalformedEscape)) ;
+HexDigit       = [0-9A-Fa-f] ;
+
+(* Source encoding contract (enforced at proposal write time, not parse time):
+   A literal ":" in a concat separator is written "%3A" in the OpString.
+   A literal "%" in any payload is written "%25" in the OpString.
+   "add" and "mul" carry no colon and need no encoding. *)
+EncodeContract = LiteralColon   => "%3A" in source OpString ;
+                 LiteralPercent => "%25" in source OpString ;

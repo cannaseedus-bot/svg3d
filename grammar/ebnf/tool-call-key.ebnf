@@ -1,0 +1,199 @@
+(* KUHUL Tool Call Key — EBNF Grammar *)
+(* Version 1.0.0 · knumatic.tool-call-key/1 *)
+(*
+   A tool call key is the canonical, host-independent address of an executable capability
+   inside the KUHUL intelligence runtime. It is a stable identifier, not an authentication
+   credential and not an execution grant.
+
+   A key is REFERENCED when it appears here.
+   A key is IMPLEMENTED when its handler is registered.
+   A key is VERIFIED when its contract tests pass.
+   A key is AVAILABLE when it may be dispatched under admitted authority.
+   These states never collapse.
+*)
+
+tool-call-key   = scheme "://" namespace "/" operation ;
+
+scheme          = "tool" ;
+
+namespace       = identifier ;
+(* Registered namespaces:
+   Phase 1 intelligence: daemon | aiml | gml | mathml | vector | micronaut |
+                         research | wcr | gamesim | evidence
+   Phase 2 universal runtime:
+     filesystem:  fs | edit
+     shell:       command
+     developer:   git | build | compiler
+     data:        json | xml | csv | data
+     network:     web | http
+     productivity: document | time | calendar | task
+   Phase 3 XCFE local runtime (all REFERENCED — from manifest, not yet AVAILABLE):
+     xcfe  (sub-namespaces: xcfe/{lane}/{module}/{capability})
+   Phase 3B XCFE flat operation keys (derived from actual xcfe_math_engine.js method surface):
+     xcfe/math/{op}  — format: tool://xcfe/math/{operation}
+     Deviates from manifest 3-segment format; map to XCFEMathEngine registered methods.
+     Registered: sum | subtract | multiply | divide | power | sqrt | cbrt | factorial
+   Reserved/future: cfpc | scfml | trainer | compute | tensor | scxq2 | provider *)
+
+operation       = segment *( "/" segment ) ;
+segment         = identifier ;
+
+identifier      = alpha-lower *( alpha-lower / digit / "-" ) ;
+alpha-lower     = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" |
+                  "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" |
+                  "u" | "v" | "w" | "x" | "y" | "z" ;
+digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+
+(*
+   Phase 1 canonical keys — 18 entries, 3 locally AVAILABLE, 15 DECLARED:
+
+   tool://daemon/status          AVAILABLE  · Runtime status
+   tool://daemon/registry        AVAILABLE  · Capability discovery
+   tool://daemon/manifest        AVAILABLE  · MCP manifest
+   tool://daemon/ask             DECLARED   · Language interaction (AIML routing)
+   tool://daemon/feed/read       DECLARED   · Feed cursor read
+   tool://daemon/feed/replay     DECLARED   · Event replay
+   tool://daemon/feed/subscribe  DECLARED   · Real-time subscription
+   tool://daemon/receipt/get     DECLARED   · Receipt retrieval
+   tool://aiml/match             DECLARED   · Symbolic pattern match
+   tool://aiml/srai              DECLARED   · Symbolic redirection
+   tool://gml/traverse           DECLARED   · Graph traversal
+   tool://mathml/evaluate        DECLARED   · Mathematical evaluation
+   tool://vector/search          DECLARED   · Semantic retrieval
+   tool://micronaut/dispatch     DECLARED   · Specialized execution
+   tool://research/acquire       DECLARED   · Governed research
+   tool://wcr/score              DECLARED   · W×C×R scoring
+   tool://gamesim/execute        DECLARED   · Simulation
+   tool://evidence/verify        DECLARED   · Ch'en verification
+
+   Phase 2 canonical keys — 93 entries, all DECLARED (handlers not yet implemented):
+
+   Filesystem (18):
+   tool://fs/read                DECLARED   · Read file content
+   tool://fs/write               DECLARED   · Write / full-replace file
+   tool://fs/edit                DECLARED   · Structured string-replacement edit
+   tool://fs/append              DECLARED   · Append to file
+   tool://fs/patch               DECLARED   · Apply patch to file
+   tool://fs/list                DECLARED   · List directory
+   tool://fs/tree                DECLARED   · Directory tree
+   tool://fs/find                DECLARED   · Find files by pattern
+   tool://fs/search              DECLARED   · Search file content
+   tool://fs/copy                DECLARED   · Copy file or directory
+   tool://fs/move                DECLARED   · Move / rename
+   tool://fs/delete              DECLARED   · Delete file or directory
+   tool://fs/mkdir               DECLARED   · Create directory
+   tool://fs/stat                DECLARED   · File metadata
+   tool://fs/exists              DECLARED   · Path existence check
+   tool://fs/hash                DECLARED   · Content digest
+   tool://fs/diff                DECLARED   · Two-path diff
+   tool://fs/restore             DECLARED   · Restore from receipt
+
+   Structured editing (12):
+   tool://edit/replace           DECLARED   · Replace exact text
+   tool://edit/insert            DECLARED   · Insert at anchor
+   tool://edit/remove            DECLARED   · Remove content
+   tool://edit/range             DECLARED   · Replace line or byte range
+   tool://edit/batch             DECLARED   · Coordinated multi-edit
+   tool://edit/ast               DECLARED   · Parsed syntax-tree edit
+   tool://edit/json              DECLARED   · JSON property edit
+   tool://edit/xml               DECLARED   · XML node edit
+   tool://edit/aiml              DECLARED   · AIML category edit
+   tool://edit/gml               DECLARED   · GML node / edge edit
+   tool://edit/format            DECLARED   · Apply registered formatter
+   tool://edit/validate          DECLARED   · Validate against grammar
+
+   Shell commands (15):
+   tool://command/pwd            DECLARED   · Working directory
+   tool://command/ls             DECLARED   · List files
+   tool://command/cat            DECLARED   · Read file
+   tool://command/grep           DECLARED   · Search text
+   tool://command/wc             DECLARED   · Count lines / words / bytes
+   tool://command/head           DECLARED   · Read beginning
+   tool://command/tail           DECLARED   · Read ending
+   tool://command/sort           DECLARED   · Sort data
+   tool://command/uniq           DECLARED   · Deduplicate
+   tool://command/find           DECLARED   · Locate files
+   tool://command/which          DECLARED   · Resolve executable
+   tool://command/env            DECLARED   · Read permitted env values
+   tool://command/run            DECLARED   · Execute registered command
+   tool://command/pipe           DECLARED   · Compose registered ops
+   tool://command/history        DECLARED   · Execution history
+
+   Git (8):
+   tool://git/status             DECLARED   · Working tree status
+   tool://git/diff               DECLARED   · Inspect modifications
+   tool://git/log                DECLARED   · Commit history
+   tool://git/branch             DECLARED   · Branch management
+   tool://git/stage              DECLARED   · Stage approved files
+   tool://git/commit             DECLARED   · Commit authorized changes
+   tool://git/pull               DECLARED   · Retrieve changes
+   tool://git/push               DECLARED   · Publish authorized commits
+
+   Build / compiler (8):
+   tool://build/run              DECLARED   · Run registered build
+   tool://build/test             DECLARED   · Execute tests
+   tool://build/lint             DECLARED   · Code inspection
+   tool://build/typecheck        DECLARED   · Type validation
+   tool://compiler/parse         DECLARED   · Parse source
+   tool://compiler/ast           DECLARED   · Generate syntax tree
+   tool://compiler/validate      DECLARED   · Verify grammar
+   tool://compiler/compile       DECLARED   · Compile registered source
+
+   Data (17):
+   tool://json/parse             DECLARED   · Parse JSON
+   tool://json/query             DECLARED   · Query JSON (JSONPath/jq)
+   tool://json/merge             DECLARED   · Merge JSON objects
+   tool://json/validate          DECLARED   · JSON Schema validation
+   tool://xml/parse              DECLARED   · Parse XML
+   tool://xml/query              DECLARED   · XPath / XQuery selection
+   tool://csv/read               DECLARED   · Load tabular data
+   tool://csv/write              DECLARED   · Export tabular data
+   tool://data/map               DECLARED   · Transform records
+   tool://data/filter            DECLARED   · Select records
+   tool://data/fold              DECLARED   · Aggregate records
+   tool://data/sort              DECLARED   · Sort records
+   tool://data/group             DECLARED   · Group records
+   tool://data/dedupe            DECLARED   · Remove duplicates
+   tool://data/convert           DECLARED   · Format conversion
+   tool://data/compress          DECLARED   · Compress data
+   tool://data/decompress        DECLARED   · Decompress data
+
+   Web / productivity (18):
+   tool://web/search             DECLARED   · Search external sources
+   tool://web/fetch              DECLARED   · Retrieve web content
+   tool://web/extract            DECLARED   · Extract structured info
+   tool://web/rss                DECLARED   · Read RSS / Atom feeds
+   tool://http/request           DECLARED   · Authorized HTTP request
+   tool://document/create        DECLARED   · Generate document
+   tool://document/read          DECLARED   · Extract document content
+   tool://document/edit          DECLARED   · Edit document
+   tool://document/convert       DECLARED   · Convert file format
+   tool://time/now               DECLARED   · Current timestamp
+   tool://time/convert           DECLARED   · Timezone conversion
+   tool://calendar/query         DECLARED   · Authorized calendar retrieval
+   tool://task/create            DECLARED   · Register task
+   tool://task/list              DECLARED   · Retrieve tasks
+   tool://task/update            DECLARED   · Update task state
+
+   Phase 3B flat math tool keys — 8 entries, all REFERENCED:
+   (Derived from actual XCFEMathEngine.functions Map — not from xcfe-js-surfaces.manifest.json)
+
+   tool://xcfe/math/sum          REFERENCED  · sum(arr) → array reduce
+   tool://xcfe/math/subtract     REFERENCED  · subtract(a, b)
+   tool://xcfe/math/multiply     REFERENCED  · multiply(a, b)
+   tool://xcfe/math/divide       REFERENCED  · divide(a, b) — throws on zero
+   tool://xcfe/math/power        REFERENCED  · power(base, exp) → Math.pow
+   tool://xcfe/math/sqrt         REFERENCED  · sqrt(x) — throws on negative
+   tool://xcfe/math/cbrt         REFERENCED  · cbrt(x) → Math.cbrt
+   tool://xcfe/math/factorial    REFERENCED  · factorial(n), 0 ≤ n ≤ 170
+
+   NOTE: tool://xcfe/math/math_engine/evaluate_math uses new Function — SECURITY_GAP
+   flagged 2026-12-06; must be replaced with a whitelist expression parser before
+   tool://xcfe/math/* keys can advance beyond REFERENCED lifecycle state.
+
+   Transport aliases resolve to the canonical key — they do not create
+   separate authorization paths:
+     MCP:   snake_case  (daemon_status, fs_read)
+     REST:  dot.path    (daemon.status, fs.read)
+     AIML:  PATTERN     (TOOL DAEMON STATUS, TOOL FS READ)
+*)

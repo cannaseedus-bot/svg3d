@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg-3d name="Phase5TestProgram_v2" type="isa_execution" xmlns="http://asx.framework/svg3d" version="1.0">
+  <metadata>
+    <title>Phase 5 Integration Test v2</title>
+    <description>Modified test program for asx send command (band 5, higher amplitude)</description>
+    <field>
+      <config bands="9" nodes="162" decay="0.99" coupling="0.05" />
+    </field>
+  </metadata>
+
+  <nodes>
+    <node id="inject" band="0" energy="0.0" type="input">
+      <position x="0" y="0" z="0" />
+    </node>
+    <node id="propagate" band="1" energy="0.0" type="compute">
+      <position x="1" y="0" z="0" />
+    </node>
+    <node id="halt" band="2" energy="0.0" type="output">
+      <position x="2" y="0" z="0" />
+    </node>
+  </nodes>
+
+  <links>
+    <link source="inject" target="propagate" weight="0.05" coupling="true" />
+    <link source="propagate" target="halt" weight="0.05" coupling="true" />
+  </links>
+
+  <operations>
+    <!-- Modified: INJECT on band 5 with higher amplitude -->
+    <operation type="inject" node="inject" band="5" amplitude="1.5" phase="0.0" />
+    
+    <!-- PROPAGATE operation (3 steps) -->
+    <operation type="propagate" steps="3" decay="0.99" />
+    
+    <!-- COLLAPSE operation -->
+    <operation type="collapse" />
+  </operations>
+</svg-3d>

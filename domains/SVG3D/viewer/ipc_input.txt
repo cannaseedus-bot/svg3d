@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg-3d xmlns="http://asx.framework/svg3d" version="1.0">
+  <metadata>
+    <title>ASX Phase 5 Test Program</title>
+    <description>Minimal valid SVG-3D test with 3 nodes and 1 inject operation</description>
+  </metadata>
+  
+  <nodes>
+    <node id="n1" type="compute" label="Input">
+      <position x="0" y="0" z="0" />
+    </node>
+    <node id="n2" type="process" label="Transform">
+      <position x="1" y="0" z="0" />
+    </node>
+    <node id="n3" type="output" label="Result">
+      <position x="2" y="0" z="0" />
+    </node>
+  </nodes>
+  
+  <links>
+    <link source="n1" target="n2" weight="1.0" />
+    <link source="n2" target="n3" weight="1.0" />
+  </links>
+  
+  <operations>
+    <operation type="inject" node="n1" data="[1.0, 2.0, 3.0]" />
+  </operations>
+</svg-3d>

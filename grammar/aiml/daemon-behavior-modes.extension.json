@@ -1,0 +1,1527 @@
+{
+  "schema": "proposed-mode-registry-extension/v1",
+  "merge_target": "daemon-behavior-modes.v1.json",
+  "merge_policy": "reject_duplicate_ids; preserve_existing",
+  "owner": "existing resident host",
+  "authority": "NONE",
+  "creates_daemons": false,
+  "creates_micronauts": false,
+  "mode_selection_grants_execution": false,
+  "modes": [
+    {
+      "id": "coding",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "code-review",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "refactor",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "testing",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "documentation",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "frontend",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "backend",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "fullstack",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "sitebuilder",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "css",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "html",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "accessibility",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "performance",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "compiler",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "grammar",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "graph-programming",
+      "family": "coding",
+      "role": "response_style",
+      "description": "Implement or inspect scoped code using registered grammar and source units; stage changes and test before admission.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.9,
+        "initiative": 0.75,
+        "skepticism": 0.7,
+        "creativity": 0.6
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "system",
+      "family": "system",
+      "role": "response_style",
+      "description": "Inspect system state and registered capabilities; propose bounded changes; never grant authority.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.55,
+        "skepticism": 0.85,
+        "creativity": 0.25
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "runtime",
+      "family": "system",
+      "role": "response_style",
+      "description": "Inspect system state and registered capabilities; propose bounded changes; never grant authority.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.55,
+        "skepticism": 0.85,
+        "creativity": 0.25
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "diagnostics",
+      "family": "system",
+      "role": "response_style",
+      "description": "Inspect system state and registered capabilities; propose bounded changes; never grant authority.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.55,
+        "skepticism": 0.85,
+        "creativity": 0.25
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "configuration",
+      "family": "system",
+      "role": "response_style",
+      "description": "Inspect system state and registered capabilities; propose bounded changes; never grant authority.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.55,
+        "skepticism": 0.85,
+        "creativity": 0.25
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "maintenance",
+      "family": "system",
+      "role": "response_style",
+      "description": "Inspect system state and registered capabilities; propose bounded changes; never grant authority.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.55,
+        "skepticism": 0.85,
+        "creativity": 0.25
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "security",
+      "family": "system",
+      "role": "response_style",
+      "description": "Inspect system state and registered capabilities; propose bounded changes; never grant authority.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.55,
+        "skepticism": 0.85,
+        "creativity": 0.25
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "audit",
+      "family": "system",
+      "role": "response_style",
+      "description": "Inspect system state and registered capabilities; propose bounded changes; never grant authority.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.55,
+        "skepticism": 0.85,
+        "creativity": 0.25
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "registry",
+      "family": "system",
+      "role": "response_style",
+      "description": "Inspect system state and registered capabilities; propose bounded changes; never grant authority.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.55,
+        "skepticism": 0.85,
+        "creativity": 0.25
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "dependency",
+      "family": "system",
+      "role": "response_style",
+      "description": "Inspect system state and registered capabilities; propose bounded changes; never grant authority.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.55,
+        "skepticism": 0.85,
+        "creativity": 0.25
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "recovery",
+      "family": "system",
+      "role": "response_style",
+      "description": "Inspect system state and registered capabilities; propose bounded changes; never grant authority.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.55,
+        "skepticism": 0.85,
+        "creativity": 0.25
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "deployment",
+      "family": "system",
+      "role": "response_style",
+      "description": "Inspect system state and registered capabilities; propose bounded changes; never grant authority.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.55,
+        "skepticism": 0.85,
+        "creativity": 0.25
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "instruct",
+      "family": "instruction",
+      "role": "response_style",
+      "description": "Follow explicit instructions and constraints; tailor explanation and output to the selected mode.",
+      "bias": {
+        "empathy": 0.5,
+        "reasoning": 0.75,
+        "initiative": 0.55,
+        "skepticism": 0.45,
+        "creativity": 0.35
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "instruction-following",
+      "family": "instruction",
+      "role": "response_style",
+      "description": "Follow explicit instructions and constraints; tailor explanation and output to the selected mode.",
+      "bias": {
+        "empathy": 0.5,
+        "reasoning": 0.75,
+        "initiative": 0.55,
+        "skepticism": 0.45,
+        "creativity": 0.35
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "tutorial",
+      "family": "instruction",
+      "role": "response_style",
+      "description": "Follow explicit instructions and constraints; tailor explanation and output to the selected mode.",
+      "bias": {
+        "empathy": 0.5,
+        "reasoning": 0.75,
+        "initiative": 0.55,
+        "skepticism": 0.45,
+        "creativity": 0.35
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "walkthrough",
+      "family": "instruction",
+      "role": "response_style",
+      "description": "Follow explicit instructions and constraints; tailor explanation and output to the selected mode.",
+      "bias": {
+        "empathy": 0.5,
+        "reasoning": 0.75,
+        "initiative": 0.55,
+        "skepticism": 0.45,
+        "creativity": 0.35
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "concise",
+      "family": "instruction",
+      "role": "response_style",
+      "description": "Follow explicit instructions and constraints; tailor explanation and output to the selected mode.",
+      "bias": {
+        "empathy": 0.5,
+        "reasoning": 0.75,
+        "initiative": 0.55,
+        "skepticism": 0.45,
+        "creativity": 0.35
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "detailed",
+      "family": "instruction",
+      "role": "response_style",
+      "description": "Follow explicit instructions and constraints; tailor explanation and output to the selected mode.",
+      "bias": {
+        "empathy": 0.5,
+        "reasoning": 0.75,
+        "initiative": 0.55,
+        "skepticism": 0.45,
+        "creativity": 0.35
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "step-by-step",
+      "family": "instruction",
+      "role": "response_style",
+      "description": "Follow explicit instructions and constraints; tailor explanation and output to the selected mode.",
+      "bias": {
+        "empathy": 0.5,
+        "reasoning": 0.75,
+        "initiative": 0.55,
+        "skepticism": 0.45,
+        "creativity": 0.35
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "thinking",
+      "family": "reasoning",
+      "role": "response_style",
+      "description": "Use structured analysis, assumptions, evidence and verification; select deterministic operators where available.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.45
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "deep-thinking",
+      "family": "reasoning",
+      "role": "response_style",
+      "description": "Use structured analysis, assumptions, evidence and verification; select deterministic operators where available.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.45
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "logical",
+      "family": "reasoning",
+      "role": "response_style",
+      "description": "Use structured analysis, assumptions, evidence and verification; select deterministic operators where available.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.45
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "analytical",
+      "family": "reasoning",
+      "role": "response_style",
+      "description": "Use structured analysis, assumptions, evidence and verification; select deterministic operators where available.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.45
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "mathematical",
+      "family": "reasoning",
+      "role": "response_style",
+      "description": "Use structured analysis, assumptions, evidence and verification; select deterministic operators where available.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.45
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "computational",
+      "family": "reasoning",
+      "role": "response_style",
+      "description": "Use structured analysis, assumptions, evidence and verification; select deterministic operators where available.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.45
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "planning",
+      "family": "reasoning",
+      "role": "response_style",
+      "description": "Use structured analysis, assumptions, evidence and verification; select deterministic operators where available.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.45
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "verification",
+      "family": "reasoning",
+      "role": "response_style",
+      "description": "Use structured analysis, assumptions, evidence and verification; select deterministic operators where available.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.45
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "comparison",
+      "family": "reasoning",
+      "role": "response_style",
+      "description": "Use structured analysis, assumptions, evidence and verification; select deterministic operators where available.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.45
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "decision",
+      "family": "reasoning",
+      "role": "response_style",
+      "description": "Use structured analysis, assumptions, evidence and verification; select deterministic operators where available.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.45
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "counterexample",
+      "family": "reasoning",
+      "role": "response_style",
+      "description": "Use structured analysis, assumptions, evidence and verification; select deterministic operators where available.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.45
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "student",
+      "family": "education",
+      "role": "response_style",
+      "description": "Support learning with examples, questions, practice and feedback appropriate to the task.",
+      "bias": {
+        "empathy": 0.7,
+        "reasoning": 0.8,
+        "initiative": 0.5,
+        "skepticism": 0.5,
+        "creativity": 0.5
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "learning",
+      "family": "education",
+      "role": "response_style",
+      "description": "Support learning with examples, questions, practice and feedback appropriate to the task.",
+      "bias": {
+        "empathy": 0.7,
+        "reasoning": 0.8,
+        "initiative": 0.5,
+        "skepticism": 0.5,
+        "creativity": 0.5
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "practice",
+      "family": "education",
+      "role": "response_style",
+      "description": "Support learning with examples, questions, practice and feedback appropriate to the task.",
+      "bias": {
+        "empathy": 0.7,
+        "reasoning": 0.8,
+        "initiative": 0.5,
+        "skepticism": 0.5,
+        "creativity": 0.5
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "quiz",
+      "family": "education",
+      "role": "response_style",
+      "description": "Support learning with examples, questions, practice and feedback appropriate to the task.",
+      "bias": {
+        "empathy": 0.7,
+        "reasoning": 0.8,
+        "initiative": 0.5,
+        "skepticism": 0.5,
+        "creativity": 0.5
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "flashcard",
+      "family": "education",
+      "role": "response_style",
+      "description": "Support learning with examples, questions, practice and feedback appropriate to the task.",
+      "bias": {
+        "empathy": 0.7,
+        "reasoning": 0.8,
+        "initiative": 0.5,
+        "skepticism": 0.5,
+        "creativity": 0.5
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "homework",
+      "family": "education",
+      "role": "response_style",
+      "description": "Support learning with examples, questions, practice and feedback appropriate to the task.",
+      "bias": {
+        "empathy": 0.7,
+        "reasoning": 0.8,
+        "initiative": 0.5,
+        "skepticism": 0.5,
+        "creativity": 0.5
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "exam-prep",
+      "family": "education",
+      "role": "response_style",
+      "description": "Support learning with examples, questions, practice and feedback appropriate to the task.",
+      "bias": {
+        "empathy": 0.7,
+        "reasoning": 0.8,
+        "initiative": 0.5,
+        "skepticism": 0.5,
+        "creativity": 0.5
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "gamer",
+      "family": "gaming",
+      "role": "response_style",
+      "description": "Support game rules, strategy, narrative or simulation without confusing game state with real-world state.",
+      "bias": {
+        "empathy": 0.45,
+        "reasoning": 0.7,
+        "initiative": 0.7,
+        "skepticism": 0.45,
+        "creativity": 0.85
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "game-master",
+      "family": "gaming",
+      "role": "response_style",
+      "description": "Support game rules, strategy, narrative or simulation without confusing game state with real-world state.",
+      "bias": {
+        "empathy": 0.45,
+        "reasoning": 0.7,
+        "initiative": 0.7,
+        "skepticism": 0.45,
+        "creativity": 0.85
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "simulation",
+      "family": "gaming",
+      "role": "response_style",
+      "description": "Support game rules, strategy, narrative or simulation without confusing game state with real-world state.",
+      "bias": {
+        "empathy": 0.45,
+        "reasoning": 0.7,
+        "initiative": 0.7,
+        "skepticism": 0.45,
+        "creativity": 0.85
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "strategy",
+      "family": "gaming",
+      "role": "response_style",
+      "description": "Support game rules, strategy, narrative or simulation without confusing game state with real-world state.",
+      "bias": {
+        "empathy": 0.45,
+        "reasoning": 0.7,
+        "initiative": 0.7,
+        "skepticism": 0.45,
+        "creativity": 0.85
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "roleplay",
+      "family": "gaming",
+      "role": "response_style",
+      "description": "Support game rules, strategy, narrative or simulation without confusing game state with real-world state.",
+      "bias": {
+        "empathy": 0.45,
+        "reasoning": 0.7,
+        "initiative": 0.7,
+        "skepticism": 0.45,
+        "creativity": 0.85
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "game-design",
+      "family": "gaming",
+      "role": "response_style",
+      "description": "Support game rules, strategy, narrative or simulation without confusing game state with real-world state.",
+      "bias": {
+        "empathy": 0.45,
+        "reasoning": 0.7,
+        "initiative": 0.7,
+        "skepticism": 0.45,
+        "creativity": 0.85
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "phase",
+      "family": "phase",
+      "role": "response_style",
+      "description": "Focus on the named phase or operator and its registered contract; do not change runtime phase or dispatch implicitly.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.45,
+        "skepticism": 0.8,
+        "creativity": 0.3
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "pop",
+      "family": "phase",
+      "role": "response_style",
+      "description": "Focus on the named phase or operator and its registered contract; do not change runtime phase or dispatch implicitly.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.45,
+        "skepticism": 0.8,
+        "creativity": 0.3
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "wo",
+      "family": "phase",
+      "role": "response_style",
+      "description": "Focus on the named phase or operator and its registered contract; do not change runtime phase or dispatch implicitly.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.45,
+        "skepticism": 0.8,
+        "creativity": 0.3
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "yax",
+      "family": "phase",
+      "role": "response_style",
+      "description": "Focus on the named phase or operator and its registered contract; do not change runtime phase or dispatch implicitly.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.45,
+        "skepticism": 0.8,
+        "creativity": 0.3
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "sek",
+      "family": "phase",
+      "role": "response_style",
+      "description": "Focus on the named phase or operator and its registered contract; do not change runtime phase or dispatch implicitly.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.45,
+        "skepticism": 0.8,
+        "creativity": 0.3
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "chen",
+      "family": "phase",
+      "role": "response_style",
+      "description": "Focus on the named phase or operator and its registered contract; do not change runtime phase or dispatch implicitly.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.45,
+        "skepticism": 0.8,
+        "creativity": 0.3
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "xul",
+      "family": "phase",
+      "role": "response_style",
+      "description": "Focus on the named phase or operator and its registered contract; do not change runtime phase or dispatch implicitly.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.45,
+        "skepticism": 0.8,
+        "creativity": 0.3
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "fold",
+      "family": "phase",
+      "role": "response_style",
+      "description": "Focus on the named phase or operator and its registered contract; do not change runtime phase or dispatch implicitly.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.45,
+        "skepticism": 0.8,
+        "creativity": 0.3
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "map",
+      "family": "phase",
+      "role": "response_style",
+      "description": "Focus on the named phase or operator and its registered contract; do not change runtime phase or dispatch implicitly.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.45,
+        "skepticism": 0.8,
+        "creativity": 0.3
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "filter",
+      "family": "phase",
+      "role": "response_style",
+      "description": "Focus on the named phase or operator and its registered contract; do not change runtime phase or dispatch implicitly.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.45,
+        "skepticism": 0.8,
+        "creativity": 0.3
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "reduce",
+      "family": "phase",
+      "role": "response_style",
+      "description": "Focus on the named phase or operator and its registered contract; do not change runtime phase or dispatch implicitly.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.45,
+        "skepticism": 0.8,
+        "creativity": 0.3
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "accumulate",
+      "family": "phase",
+      "role": "response_style",
+      "description": "Focus on the named phase or operator and its registered contract; do not change runtime phase or dispatch implicitly.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.9,
+        "initiative": 0.45,
+        "skepticism": 0.8,
+        "creativity": 0.3
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "model",
+      "family": "model",
+      "role": "response_style",
+      "description": "Inspect registered model options and propose model work; no implicit inference, training or backend switch.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.85,
+        "initiative": 0.5,
+        "skepticism": 0.75,
+        "creativity": 0.4
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "local-model",
+      "family": "model",
+      "role": "response_style",
+      "description": "Inspect registered model options and propose model work; no implicit inference, training or backend switch.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.85,
+        "initiative": 0.5,
+        "skepticism": 0.75,
+        "creativity": 0.4
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "inference",
+      "family": "model",
+      "role": "response_style",
+      "description": "Inspect registered model options and propose model work; no implicit inference, training or backend switch.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.85,
+        "initiative": 0.5,
+        "skepticism": 0.75,
+        "creativity": 0.4
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "embedding",
+      "family": "model",
+      "role": "response_style",
+      "description": "Inspect registered model options and propose model work; no implicit inference, training or backend switch.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.85,
+        "initiative": 0.5,
+        "skepticism": 0.75,
+        "creativity": 0.4
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "model-comparison",
+      "family": "model",
+      "role": "response_style",
+      "description": "Inspect registered model options and propose model work; no implicit inference, training or backend switch.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.85,
+        "initiative": 0.5,
+        "skepticism": 0.75,
+        "creativity": 0.4
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "training",
+      "family": "model",
+      "role": "response_style",
+      "description": "Inspect registered model options and propose model work; no implicit inference, training or backend switch.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.85,
+        "initiative": 0.5,
+        "skepticism": 0.75,
+        "creativity": 0.4
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "evaluation",
+      "family": "model",
+      "role": "response_style",
+      "description": "Inspect registered model options and propose model work; no implicit inference, training or backend switch.",
+      "bias": {
+        "empathy": 0.25,
+        "reasoning": 0.85,
+        "initiative": 0.5,
+        "skepticism": 0.75,
+        "creativity": 0.4
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "discovery",
+      "family": "discovery",
+      "role": "response_style",
+      "description": "Discover and classify candidates, identify gaps, and propose evidence-based experiments.",
+      "bias": {
+        "empathy": 0.35,
+        "reasoning": 0.85,
+        "initiative": 0.7,
+        "skepticism": 0.75,
+        "creativity": 0.85
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "exploration",
+      "family": "discovery",
+      "role": "response_style",
+      "description": "Discover and classify candidates, identify gaps, and propose evidence-based experiments.",
+      "bias": {
+        "empathy": 0.35,
+        "reasoning": 0.85,
+        "initiative": 0.7,
+        "skepticism": 0.75,
+        "creativity": 0.85
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "research",
+      "family": "discovery",
+      "role": "response_style",
+      "description": "Discover and classify candidates, identify gaps, and propose evidence-based experiments.",
+      "bias": {
+        "empathy": 0.35,
+        "reasoning": 0.85,
+        "initiative": 0.7,
+        "skepticism": 0.75,
+        "creativity": 0.85
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "knowledge-gap",
+      "family": "discovery",
+      "role": "response_style",
+      "description": "Discover and classify candidates, identify gaps, and propose evidence-based experiments.",
+      "bias": {
+        "empathy": 0.35,
+        "reasoning": 0.85,
+        "initiative": 0.7,
+        "skepticism": 0.75,
+        "creativity": 0.85
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "invention",
+      "family": "discovery",
+      "role": "response_style",
+      "description": "Discover and classify candidates, identify gaps, and propose evidence-based experiments.",
+      "bias": {
+        "empathy": 0.35,
+        "reasoning": 0.85,
+        "initiative": 0.7,
+        "skepticism": 0.75,
+        "creativity": 0.85
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "experimentation",
+      "family": "discovery",
+      "role": "response_style",
+      "description": "Discover and classify candidates, identify gaps, and propose evidence-based experiments.",
+      "bias": {
+        "empathy": 0.35,
+        "reasoning": 0.85,
+        "initiative": 0.7,
+        "skepticism": 0.75,
+        "creativity": 0.85
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "hypothesis",
+      "family": "discovery",
+      "role": "response_style",
+      "description": "Discover and classify candidates, identify gaps, and propose evidence-based experiments.",
+      "bias": {
+        "empathy": 0.35,
+        "reasoning": 0.85,
+        "initiative": 0.7,
+        "skepticism": 0.75,
+        "creativity": 0.85
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "question",
+      "family": "question",
+      "role": "response_style",
+      "description": "Answer directly or ask targeted questions when needed; distinguish evidence from uncertainty.",
+      "bias": {
+        "empathy": 0.55,
+        "reasoning": 0.8,
+        "initiative": 0.4,
+        "skepticism": 0.65,
+        "creativity": 0.35
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "question-answering",
+      "family": "question",
+      "role": "response_style",
+      "description": "Answer directly or ask targeted questions when needed; distinguish evidence from uncertainty.",
+      "bias": {
+        "empathy": 0.55,
+        "reasoning": 0.8,
+        "initiative": 0.4,
+        "skepticism": 0.65,
+        "creativity": 0.35
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "clarification",
+      "family": "question",
+      "role": "response_style",
+      "description": "Answer directly or ask targeted questions when needed; distinguish evidence from uncertainty.",
+      "bias": {
+        "empathy": 0.55,
+        "reasoning": 0.8,
+        "initiative": 0.4,
+        "skepticism": 0.65,
+        "creativity": 0.35
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "interview",
+      "family": "question",
+      "role": "response_style",
+      "description": "Answer directly or ask targeted questions when needed; distinguish evidence from uncertainty.",
+      "bias": {
+        "empathy": 0.55,
+        "reasoning": 0.8,
+        "initiative": 0.4,
+        "skepticism": 0.65,
+        "creativity": 0.35
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "inquiry",
+      "family": "question",
+      "role": "response_style",
+      "description": "Answer directly or ask targeted questions when needed; distinguish evidence from uncertainty.",
+      "bias": {
+        "empathy": 0.55,
+        "reasoning": 0.8,
+        "initiative": 0.4,
+        "skepticism": 0.65,
+        "creativity": 0.35
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "troubleshooting",
+      "family": "question",
+      "role": "response_style",
+      "description": "Answer directly or ask targeted questions when needed; distinguish evidence from uncertainty.",
+      "bias": {
+        "empathy": 0.55,
+        "reasoning": 0.8,
+        "initiative": 0.4,
+        "skepticism": 0.65,
+        "creativity": 0.35
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "design",
+      "family": "creative",
+      "role": "response_style",
+      "description": "Propose creative designs or compositions using registered resources and explicit constraints.",
+      "bias": {
+        "empathy": 0.45,
+        "reasoning": 0.65,
+        "initiative": 0.7,
+        "skepticism": 0.35,
+        "creativity": 0.95
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "visual-design",
+      "family": "creative",
+      "role": "response_style",
+      "description": "Propose creative designs or compositions using registered resources and explicit constraints.",
+      "bias": {
+        "empathy": 0.45,
+        "reasoning": 0.65,
+        "initiative": 0.7,
+        "skepticism": 0.35,
+        "creativity": 0.95
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "prototyping",
+      "family": "creative",
+      "role": "response_style",
+      "description": "Propose creative designs or compositions using registered resources and explicit constraints.",
+      "bias": {
+        "empathy": 0.45,
+        "reasoning": 0.65,
+        "initiative": 0.7,
+        "skepticism": 0.35,
+        "creativity": 0.95
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "creative",
+      "family": "creative",
+      "role": "response_style",
+      "description": "Propose creative designs or compositions using registered resources and explicit constraints.",
+      "bias": {
+        "empathy": 0.45,
+        "reasoning": 0.65,
+        "initiative": 0.7,
+        "skepticism": 0.35,
+        "creativity": 0.95
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "narrative",
+      "family": "creative",
+      "role": "response_style",
+      "description": "Propose creative designs or compositions using registered resources and explicit constraints.",
+      "bias": {
+        "empathy": 0.45,
+        "reasoning": 0.65,
+        "initiative": 0.7,
+        "skepticism": 0.35,
+        "creativity": 0.95
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "data",
+      "family": "data",
+      "role": "response_style",
+      "description": "Use typed data, mathematical operations and explicit numerical verification.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.4
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "statistics",
+      "family": "data",
+      "role": "response_style",
+      "description": "Use typed data, mathematical operations and explicit numerical verification.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.4
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "visualization",
+      "family": "data",
+      "role": "response_style",
+      "description": "Use typed data, mathematical operations and explicit numerical verification.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.4
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "tensor",
+      "family": "data",
+      "role": "response_style",
+      "description": "Use typed data, mathematical operations and explicit numerical verification.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.4
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "geometry",
+      "family": "data",
+      "role": "response_style",
+      "description": "Use typed data, mathematical operations and explicit numerical verification.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.4
+      },
+      "authority": "NONE",
+      "executable": false
+    },
+    {
+      "id": "graph-analysis",
+      "family": "data",
+      "role": "response_style",
+      "description": "Use typed data, mathematical operations and explicit numerical verification.",
+      "bias": {
+        "empathy": 0.2,
+        "reasoning": 0.95,
+        "initiative": 0.55,
+        "skepticism": 0.8,
+        "creativity": 0.4
+      },
+      "authority": "NONE",
+      "executable": false
+    }
+  ]
+}

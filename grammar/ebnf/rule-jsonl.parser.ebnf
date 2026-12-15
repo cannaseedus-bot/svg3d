@@ -1,0 +1,129 @@
+(* Rule JSONL — structural parser grammar, v0.1
+   EBNF over RFC 8259 JSON values. JSONString, JSONNumber, JSONBoolean,
+   JSONNull, and JSONWhitespace use the RFC 8259 definitions.
+   Object{...} means a JSON object with exactly the listed unique members;
+   optional members carry ?. Object member order is insignificant.
+   Array[...] means a JSON array. NodeSeq is context-sensitive: at template,
+   branch-result, and redirect positions an array is a sequence; at value and
+   transform-input positions an array may be a literal array value.
+*)
+
+Document       = RuleLine, { LineEnding, RuleLine }, [ LineEnding ] ;
+RuleLine       = CategoryRule ;
+CategoryRule   = Object{ "@category": Category } ;
+
+Category       = Object{
+                   "@pattern": JSONString,
+                   [ "@that": JSONString ],
+                   [ "@topic": JSONString ],
+                   "@template": NodeSeq
+                 } ;
+
+NodeSeq        = Node | Array[ Node, { ",", Node } ] ;
+Node           = TextNode
+               | StarNode
+               | SetNode
+               | GetNode
+               | SraiNode
+               | IfNode
+               | ElseIfNode
+               | FilterNode
+               | MapNode
+               | ReduceNode
+               | AccumulateNode
+               | IsANode
+               | NotIsANode
+               | DeleteTripleNode
+               | DeleteSelectNode
+               | SelectNode
+               | UniqNode
+               | LiteralValue ;
+
+TextNode       = Object{ "@text": JSONString } ;
+StarNode       = Object{ "@star": PositiveInteger } ;
+SetNode        = Object{ "@set": Object{ "var": JSONString,
+                                          "value": ValueExpr } } ;
+GetNode        = Object{ "@get": Object{ "var": JSONString } } ;
+SraiNode       = Object{ "@srai": NodeSeq } ;
+
+IfNode         = SingleIf | MultiIf ;
+SingleIf       = Object{ "@if": Condition,
+                         "@then": NodeSeq,
+                         [ "@else": NodeSeq ] } ;
+MultiIf        = Object{ "@if": Array[ Branch, { ",", Branch } ],
+                         [ "@else": NodeSeq ] } ;
+Branch         = CompareBranch | ExistsBranch | PredicateBranch ;
+CompareBranch  = Object{ "var": JSONString,
+                         "op": ComparisonOperator,
+                         "value": JSONValue,
+                         "@then": NodeSeq } ;
+ExistsBranch   = Object{ "var": JSONString,
+                         "op": "exists",
+                         "@then": NodeSeq } ;
+PredicateBranch
+               = Object{ "@uniq": PatternQuery,
+                         "@then": NodeSeq } ;
+ElseIfNode     = Object{ "@elseif": Condition,
+                         "@then": NodeSeq,
+                         [ "@else": NodeSeq ] } ;
+
+Condition      = PredicateCondition | CompareCondition | ExistsCondition ;
+PredicateCondition
+               = Object{ "@uniq": PatternQuery } ;
+CompareCondition
+               = Object{ "var": JSONString,
+                         "op": ComparisonOperator,
+                         "value": JSONValue } ;
+ExistsCondition
+               = Object{ "var": JSONString, "op": "exists" } ;
+ComparisonOperator = "==" | "!=" | "<" | "<=" | ">" | ">=" ;
+
+FilterNode     = Object{ "@filter": Object{ "input": ValueExpr,
+                                              "ops": UnaryOpSeq } } ;
+MapNode        = Object{ "@map": Object{ "input": ValueExpr,
+                                           "ops": UnaryOpSeq } } ;
+ReduceNode     = Object{ "@reduce": Object{ "input": ValueExpr,
+                                              "op": BinaryOp,
+                                              "init": JSONValue } } ;
+AccumulateNode = Object{ "@accumulate": Object{ "input": ValueExpr,
+                                                  "op": BinaryOp,
+                                                  "init": JSONValue } } ;
+UnaryOpSeq     = Array[ OpString, { ",", OpString } ] ;
+UnaryOp        = OpString ;
+BinaryOp       = OpString ;
+OpString       = JSONString ;
+
+IsANode        = Object{ "@is_a": IsATriple } ;
+NotIsANode     = Object{ "@not_is_a": IsATriple } ;
+IsATriple      = Object{ "subject": ValueExpr, "object": ValueExpr } ;
+DeleteTripleNode
+               = Object{ "@delete_triple": Object{ "subject": ValueExpr,
+                                                     "pred": JSONString,
+                                                     "object": ValueExpr } } ;
+DeleteSelectNode
+               = Object{ "@delete_select": PatternQuery } ;
+SelectNode     = Object{ "@select": SelectQuery } ;
+UniqNode       = Object{ "@uniq": PatternQuery } ;
+SelectQuery    = Object{ "@is_a": TriplePattern,
+                         "return": Variable } ;
+PatternQuery   = Object{ "@is_a": TriplePattern } ;
+TriplePattern  = Object{ "subject": QueryTerm,
+                         "object": QueryTerm } ;
+QueryTerm      = Variable | ValueExpr ;
+Variable       = "?", Identifier ;
+
+ValueExpr      = Node | LiteralValue ;
+LiteralValue   = JSONString | JSONNumber | JSONBoolean | JSONNull
+               | Array[ JSONValue, { ",", JSONValue } ]
+               | Object{ JSONString: JSONValue, { ",", JSONString: JSONValue } } ;
+JSONValue      = LiteralValue | Node ;
+PositiveInteger = DigitNonZero, { Digit } ;
+Identifier     = IdentifierStart, { IdentifierContinue } ;
+LineEnding     = ? LF or CRLF ? ;
+
+(* Operator tokens are JSON strings; their allowed decoded values are
+   validated by rule-jsonl.compiler.ebnf. The colon-parameterized op payload
+   escaping/decoding is not specified by the source contract and must be
+   pinned before a concrete operator lexer is generated.
+   Branch condition members are inline, as in the canonical JSONL examples;
+   the compiler validates that the member set forms exactly one Condition. *)

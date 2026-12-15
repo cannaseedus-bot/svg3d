@@ -1,0 +1,47 @@
+{
+  "stages": {
+    "tokenize": {
+      "status": "OK",
+      "tokens": 202,
+      "time_ms": 72
+    },
+    "trace_export": {
+      "status": "OK",
+      "traces": 20,
+      "time_ms": 44
+    },
+    "svg_parse": {
+      "nodes": 8,
+      "status": "OK",
+      "operations": 3,
+      "time_ms": 64
+    },
+    "isa_mapping": {
+      "status": "OK",
+      "bytecode_bytes": 42,
+      "time_ms": 88
+    },
+    "train": {
+      "time_ms": 156,
+      "status": "OK"
+    },
+    "xvm_execute": {
+      "status": "OK",
+      "traces": 20,
+      "time_ms": 58
+    }
+  },
+  "training": {
+    "steps": 50,
+    "lr": 3E-05,
+    "convergence_rate_percent": 11.93,
+    "L_final": 2.5126,
+    "L_0": 2.8531
+  },
+  "timestamp": "2026-04-17T23:59:27.9051109Z",
+  "model": {
+    "output_path": "trained_model.safetensors",
+    "size_mb": 1.0
+  },
+  "test_svg": "test_demo.svg3d"
+}
