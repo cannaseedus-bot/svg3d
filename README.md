@@ -1,4 +1,4 @@
-# KUHUL-3D v1.0.0 — Versioned Distribution
+# SVG-3D v1.0.0 — Versioned Distribution
 
 A **receipted estate snapshot**: every file copied from its original project (originals untouched)
 with per-entry provenance — origin path, bytes, SHA-256, domain, implementation status. 946 entries,
